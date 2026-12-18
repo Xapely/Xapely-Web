@@ -10,7 +10,7 @@ const AREAS = ['invoicing', 'payments', 'clients', 'team'].map(featureGroup);
 
 export function Mission() {
     return (
-        <section className="bg-paper py-24 lg:py-28">
+        <section className="bg-page py-24 lg:py-28">
             <Container className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-stretch">
                 <div className="flex flex-col">
                     <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">Our mission is to make running your business simple.</h2>
@@ -25,7 +25,7 @@ export function Mission() {
                                 <Icon name={area.icon} className="size-5 text-brand" />
                                 <h3 className="mt-6 text-lg font-semibold tracking-[-0.02em]">{area.title}</h3>
                                 <p className="mt-1 text-sm leading-[1.6]">{area.summary}</p>
-                                <Link to={`${PAGE_HREF.pricing}#compare`} className="mt-4 inline-block rounded-sm text-sm font-semibold text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand active:text-ledger">
+                                <Link to={`${PAGE_HREF.pricing}#compare`} className="mt-4 inline-block rounded-sm text-sm font-semibold text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand active:text-ink">
                                     See what’s included
                                 </Link>
                             </li>
@@ -41,7 +41,7 @@ export function Mission() {
                         height={515}
                         loading="lazy"
                         decoding="async"
-                        className="absolute inset-0 h-full w-full object-contain object-center p-8 mix-blend-multiply"
+                        className="absolute inset-0 h-full w-full object-contain object-center p-8 mix-blend-multiply dark:mix-blend-screen dark:invert dark:hue-rotate-180"
                     />
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgb(60_131_246/0.18),transparent)]" />
                 </div>

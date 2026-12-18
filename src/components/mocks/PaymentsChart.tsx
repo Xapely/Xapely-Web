@@ -15,11 +15,11 @@ export function PaymentsChart({ className }: { className?: string }) {
     const gradientId = useId();
 
     return (
-        <div aria-hidden="true" className={cn('bg-paper p-6 pb-4', className)}>
+        <div aria-hidden="true" className={cn('bg-surface p-6 pb-4', className)}>
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <p className="text-xs text-muted">Collected this month</p>
-                    <p className="mt-1 font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ledger tabular-nums">₦1,876,580</p>
+                    <p className="mt-1 font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums">₦1,876,580</p>
                 </div>
                 <span className="rounded-full bg-mist px-3 py-1 text-xs font-medium">Last 6 months</span>
             </div>

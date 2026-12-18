@@ -113,11 +113,11 @@ export function ContactForm() {
             </FormField>
 
             <fieldset className="grid gap-3">
-                <legend className="mb-2 text-sm font-semibold text-ledger">Which sounds like you?</legend>
+                <legend className="mb-2 text-sm font-semibold text-ink">Which sounds like you?</legend>
                 {AUDIENCES.map(option => (
                     <label
                         key={option.value}
-                        className="flex cursor-pointer items-center gap-4 rounded-card bg-paper p-4 shadow-inset-line transition-transform active:scale-[0.99] has-checked:shadow-[inset_0_0_0_2px_var(--color-ledger)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand hover:bg-brand-ghost/50"
+                        className="flex cursor-pointer items-center gap-4 rounded-card bg-surface p-4 shadow-inset-line transition-transform active:scale-[0.99] has-checked:shadow-[inset_0_0_0_2px_var(--color-ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand hover:bg-brand-ghost/50"
                     >
                         <input type="radio" name="audience" value={option.value} checked={values.audience === option.value}
                             onChange={() => update('audience', option.value)} className="peer sr-only" />
@@ -125,7 +125,7 @@ export function ContactForm() {
                             <Icon name={option.icon} className="size-5" />
                         </span>
                         <span className="flex-1">
-                            <span className="block font-semibold text-ledger">{option.title}</span>
+                            <span className="block font-semibold text-ink">{option.title}</span>
                             <span className="block text-sm leading-[1.5]">{option.body}</span>
                         </span>
                         <span className="grid size-6 shrink-0 place-items-center rounded-full text-transparent shadow-inset-line peer-checked:bg-ledger peer-checked:text-paper peer-checked:shadow-none">
@@ -148,7 +148,7 @@ export function ContactForm() {
 
             <p aria-live="polite" className="text-center text-sm leading-[1.6]">
                 {opened
-                    ? <>Your email app should now be open with your message. If it didn’t open, write to us at <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ledger underline underline-offset-4">{CONTACT_EMAIL}</a>.</>
+                    ? <>Your email app should now be open with your message. If it didn’t open, write to us at <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>.</>
                     : <>This opens your email app with the message ready to send to {CONTACT_EMAIL}.</>}
             </p>
         </form>

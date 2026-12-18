@@ -4,7 +4,7 @@ import { WaitlistForm } from '../../waitlist/WaitlistForm';
 
 export function WaitlistCta() {
     return (
-        <section id="waitlist" className="bg-paper pb-24 lg:pb-32">
+        <section id="waitlist" className="bg-page pb-24 lg:pb-32">
             <Container>
                 <DarkPanel>
                     <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">

@@ -21,13 +21,13 @@ const INVOICES = [
 export function OrbitDashboard({ className }: { className?: string }) {
     return (
         <div aria-hidden="true" className={cn('rounded-[1.75rem] bg-ledger p-2.5 shadow-panel', className)}>
-            <div className="flex overflow-hidden rounded-[1.25rem] bg-paper">
+            <div className="flex overflow-hidden rounded-[1.25rem] bg-surface">
                 <aside className="hidden w-44 shrink-0 flex-col gap-1 border-r border-line bg-mist/60 p-3 sm:flex">
-                    <p className="mb-3 px-2 font-display text-sm font-semibold text-ledger">Orbit</p>
+                    <p className="mb-3 px-2 font-display text-sm font-semibold text-ink">Orbit</p>
                     {NAV.map((item, index) => (
                         <span
                             key={item.label}
-                            className={cn('flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium', index === 0 ? 'bg-paper text-ledger shadow-inset-line' : 'text-body')}
+                            className={cn('flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium', index === 0 ? 'bg-surface text-ink shadow-inset-line' : 'text-body')}
                         >
                             <Icon name={item.icon} className="size-3.5" />
                             {item.label}
@@ -36,7 +36,7 @@ export function OrbitDashboard({ className }: { className?: string }) {
                 </aside>
                 <div className="min-w-0 flex-1">
                     <div className="border-b border-line px-6 py-4">
-                        <p className="font-display text-base font-semibold text-ledger">Dashboard</p>
+                        <p className="font-display text-base font-semibold text-ink">Dashboard</p>
                         <p className="text-xs text-muted">How your invoices and payments are doing</p>
                     </div>
                     <PaymentsChart className="border-b border-line" />
@@ -45,10 +45,10 @@ export function OrbitDashboard({ className }: { className?: string }) {
                             <li key={invoice.number} className="flex items-center gap-3 py-2.5">
                                 <span className="grid size-7 place-items-center rounded-full bg-brand-ghost font-semibold text-brand">{invoice.client[0]}</span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="block truncate font-semibold text-ledger">{invoice.client}</span>
+                                    <span className="block truncate font-semibold text-ink">{invoice.client}</span>
                                     <span className="block text-muted">{invoice.number}</span>
                                 </span>
-                                <span className="tabular-nums text-ledger">{invoice.amount}</span>
+                                <span className="tabular-nums text-ink">{invoice.amount}</span>
                                 <span className={cn('rounded-full px-2 py-0.5 font-semibold', invoice.tone)}>{invoice.status}</span>
                             </li>
                         ))}

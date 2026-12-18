@@ -23,7 +23,7 @@ export function Features() {
     return (
         <section id="features" className="relative -mt-20 lg:-mt-24">
             <Container>
-                <div className="rounded-panel bg-paper p-8 shadow-panel ring-1 ring-line sm:p-12 lg:p-14">
+                <div className="rounded-panel bg-surface p-8 shadow-panel ring-1 ring-line sm:p-12 lg:p-14">
                     <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end">
                         <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.5rem]">
                             Everything an invoice needs, and nothing it doesn’t.

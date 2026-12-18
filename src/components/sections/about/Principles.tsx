@@ -17,7 +17,7 @@ export function Principles() {
                 <h2 className="mx-auto max-w-xl text-center text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">
                     What we’re working towards
                 </h2>
-                <ul className="mt-14 grid overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3 [&>li]:bg-paper gap-px">
+                <ul className="mt-14 grid overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3 [&>li]:bg-surface gap-px">
                     {GOALS.map(goal => (
                         <li key={goal.title} className="p-8">
                             <span className="grid size-10 place-items-center rounded-control bg-brand-ghost text-brand">

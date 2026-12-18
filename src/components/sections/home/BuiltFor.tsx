@@ -18,7 +18,7 @@ const audienceCard = cva(
     {
         variants: {
             tone: {
-                light: 'bg-[linear-gradient(160deg,var(--color-mist),var(--color-brand-ghost))] text-ledger ring-1 ring-line',
+                light: 'bg-[linear-gradient(160deg,var(--color-mist),var(--color-brand-ghost))] text-ink ring-1 ring-line',
                 brand: 'bg-[linear-gradient(145deg,var(--color-brand)_0%,var(--color-brand-strong)_100%)] text-paper shadow-brand',
             },
         },
@@ -40,7 +40,7 @@ const AUDIENCES = [
 
 export function BuiltFor() {
     return (
-        <section id="built-for" className="bg-paper py-24 lg:py-32">
+        <section id="built-for" className="bg-page py-24 lg:py-32">
             <Container>
                 <div className="mx-auto max-w-2xl text-center">
                     <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">Less admin. More time for the work that pays.</h2>

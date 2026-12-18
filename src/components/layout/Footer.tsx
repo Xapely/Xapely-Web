@@ -37,13 +37,13 @@ const LEGAL_LINKS = [
     { label: 'Privacy Policy', to: PAGE_HREF.privacy },
 ] as const;
 
-const footerLink = 'rounded-sm text-sm text-body hover:text-ledger active:text-brand-strong';
-const legalLink = 'rounded-sm text-xs text-body underline decoration-line underline-offset-4 hover:text-ledger hover:decoration-brand active:text-brand-strong';
-const columnTitle = 'font-body text-sm font-semibold tracking-normal text-ledger';
+const footerLink = 'rounded-sm text-sm text-body hover:text-ink active:text-brand-strong';
+const legalLink = 'rounded-sm text-xs text-body underline decoration-line underline-offset-4 hover:text-ink hover:decoration-brand active:text-brand-strong';
+const columnTitle = 'font-body text-sm font-semibold tracking-normal text-ink';
 
 export function Footer() {
     return (
-        <footer className="border-t border-line bg-[linear-gradient(180deg,var(--color-paper),var(--color-mist))]">
+        <footer className="border-t border-line bg-[linear-gradient(180deg,var(--color-surface),var(--color-mist))]">
             <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_auto]">
                 <div className="max-w-xs">
                     <img src={logoUrl} alt="Xapely" width={106} height={30} loading="lazy" className="h-7 w-auto" />

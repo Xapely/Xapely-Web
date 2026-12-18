@@ -25,19 +25,19 @@ const RINGS = ['size-[34rem]', 'size-[54rem]', 'size-[76rem]'] as const;
 export function WaitlistPage() {
     return (
         <SiteLayout meta={PAGES.waitlist}>
-            <section className="relative isolate overflow-hidden bg-[radial-gradient(60%_60%_at_50%_45%,var(--color-paper)_0%,var(--color-mist)_100%)] py-20 lg:min-h-[calc(100svh-4rem)] lg:py-28">
+            <section className="relative isolate overflow-hidden bg-[radial-gradient(60%_60%_at_50%_45%,var(--color-surface)_0%,var(--color-mist)_100%)] py-20 lg:min-h-[calc(100svh-4rem)] lg:py-28">
                 <div aria-hidden="true" className="absolute inset-0 -z-10 grid place-items-center">
                     {RINGS.map(size => (
                         <span key={size} className={cn('col-start-1 row-start-1 rounded-full border border-line', size)} />
                     ))}
                     <span className="col-start-1 row-start-1 size-3 translate-x-[17rem] rounded-full bg-line" />
-                    <span className="col-start-1 row-start-1 size-4 -translate-x-[27rem] translate-y-24 rounded-full bg-brand-soft" />
+                    <span className="col-start-1 row-start-1 size-4 -translate-x-[27rem] translate-y-24 rounded-full bg-brand-glow" />
                     <span className="col-start-1 row-start-1 size-2.5 translate-x-[30rem] -translate-y-40 rounded-full bg-line" />
                 </div>
 
                 <ul aria-hidden="true" className="hidden lg:block">
                     {CHIPS.map(chip => (
-                        <li key={chip.label} className={cn('absolute flex items-center gap-3 rounded-[1rem] bg-paper py-2.5 pr-5 pl-2.5 text-sm font-semibold text-ledger shadow-float ring-1 ring-line', chip.position)}>
+                        <li key={chip.label} className={cn('absolute flex items-center gap-3 rounded-[1rem] bg-surface py-2.5 pr-5 pl-2.5 text-sm font-semibold text-ink shadow-float ring-1 ring-line', chip.position)}>
                             <span className={cn('grid size-9 place-items-center rounded-control', chip.iconClass)}>
                                 <Icon name={chip.icon} className="size-4.5" />
                             </span>
@@ -51,7 +51,7 @@ export function WaitlistPage() {
                         <span className="block">Invoice.</span>
                         <span className="mt-1 flex items-center justify-center gap-2.5 whitespace-nowrap sm:gap-5">
                             Share.
-                            <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-paper shadow-panel ring-1 ring-line sm:size-20">
+                            <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-surface shadow-panel ring-1 ring-line sm:size-20">
                                 <span className="grid size-10 place-items-center rounded-[0.9rem] bg-[linear-gradient(145deg,var(--color-brand),var(--color-brand-strong))] text-paper shadow-brand sm:size-14">
                                     <Icon name="invoice" className="size-6 sm:size-7" />
                                 </span>
@@ -61,7 +61,7 @@ export function WaitlistPage() {
                     </h1>
 
                     <p className="mt-8 max-w-xl text-lg leading-[1.7]">
-                        Chasing payments and keeping invoices in order takes time you could spend on your business. <strong className="font-semibold text-ledger">Orbit</strong> puts it in one place: create compliant invoices, share them on WhatsApp or email, and get paid by card, USSD or bank transfer.
+                        Chasing payments and keeping invoices in order takes time you could spend on your business. <strong className="font-semibold text-ink">Orbit</strong> puts it in one place: create compliant invoices, share them on WhatsApp or email, and get paid by card, USSD or bank transfer.
                     </p>
 
                     <div className="mt-10 w-full max-w-xl">
@@ -70,7 +70,7 @@ export function WaitlistPage() {
 
                     <ul className="mt-8 flex flex-wrap justify-center gap-2 lg:hidden">
                         {CHIPS.map(chip => (
-                            <li key={chip.label} className="flex items-center gap-2 rounded-full bg-paper py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ledger shadow-inset-line">
+                            <li key={chip.label} className="flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ink shadow-inset-line">
                                 <span className={cn('grid size-7 place-items-center rounded-full', chip.iconClass)}>
                                     <Icon name={chip.icon} className="size-3.5" />
                                 </span>

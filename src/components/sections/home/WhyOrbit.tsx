@@ -28,10 +28,10 @@ const LINE_ITEMS = [
 
 function LineItemsMock() {
     return (
-        <div aria-hidden="true" className="mt-8 rounded-control bg-paper p-4 text-sm shadow-float ring-1 ring-line">
+        <div aria-hidden="true" className="mt-8 rounded-control bg-surface p-4 text-sm shadow-float ring-1 ring-line">
             {LINE_ITEMS.map(line => (
                 <div key={line.item} className="flex items-center justify-between border-b border-line py-2.5 first:pt-0">
-                    <span className="flex items-center gap-2 text-ledger">
+                    <span className="flex items-center gap-2 text-ink">
                         <Icon name="check" className="size-4 text-paid" />
                         {line.item}
                     </span>
@@ -40,7 +40,7 @@ function LineItemsMock() {
             ))}
             <div className="flex items-center justify-between pt-3">
                 <span className="flex items-center gap-2 text-brand"><Icon name="bolt" className="size-4" />Totals added for you</span>
-                <span className="font-display text-base font-semibold text-ledger tabular-nums">₦240,000</span>
+                <span className="font-display text-base font-semibold text-ink tabular-nums">₦240,000</span>
             </div>
         </div>
     );
@@ -54,11 +54,11 @@ function ShareMock() {
             </span>
             <span className="h-px flex-1 border-t-2 border-dashed border-brand/40" />
             <div className="flex flex-col gap-2">
-                <span className="flex items-center gap-2 rounded-full bg-paper py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ledger shadow-float ring-1 ring-line">
+                <span className="flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ink shadow-float ring-1 ring-line">
                     <span className="grid size-7 place-items-center rounded-full bg-ledger text-paper"><Icon name="chat" className="size-4" /></span>
                     WhatsApp
                 </span>
-                <span className="flex items-center gap-2 rounded-full bg-paper py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ledger shadow-float ring-1 ring-line">
+                <span className="flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ink shadow-float ring-1 ring-line">
                     <span className="grid size-7 place-items-center rounded-full bg-ledger text-paper"><Icon name="mail" className="size-4" /></span>
                     Email
                 </span>
@@ -69,7 +69,7 @@ function ShareMock() {
 
 export function WhyOrbit() {
     return (
-        <section className="bg-paper py-24 lg:py-32">
+        <section className="bg-page py-24 lg:py-32">
             <Container>
                 <div className="mx-auto max-w-2xl text-center">
                     <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">Built around how you already get paid</h2>

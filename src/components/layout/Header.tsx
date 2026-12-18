@@ -6,6 +6,7 @@ import { cn } from '../../lib/cn';
 import { ButtonLink } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { Icon } from '../ui/Icon';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { NAV_ITEMS, PAGE_HREF } from './navigation';
 
 export type HeaderTone = 'light' | 'dark';
@@ -22,7 +23,7 @@ const bar = cva('sticky top-0 z-50 border-b backdrop-blur-md', {
 const navLink = cva('rounded-md px-1 py-1 text-[0.9375rem] font-medium aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8', {
     variants: {
         tone: {
-            light: 'text-ledger/75 hover:text-ledger active:text-brand-strong',
+            light: 'text-ink/75 hover:text-ink active:text-brand-strong',
             dark: 'text-on-dark hover:text-paper active:text-brand-soft',
         },
     },
@@ -31,7 +32,7 @@ const navLink = cva('rounded-md px-1 py-1 text-[0.9375rem] font-medium aria-[cur
 const iconButton = cva('grid size-10 place-items-center rounded-control transition-transform active:scale-95 md:hidden', {
     variants: {
         tone: {
-            light: 'text-ledger hover:bg-paper',
+            light: 'text-ink hover:bg-surface',
             dark: 'text-paper hover:bg-ledger-raised',
         },
     },
@@ -40,7 +41,7 @@ const iconButton = cva('grid size-10 place-items-center rounded-control transiti
 const mobilePanel = cva('border-t md:hidden', {
     variants: {
         tone: {
-            light: 'border-line bg-paper',
+            light: 'border-line bg-surface',
             dark: 'border-ledger-line bg-ledger',
         },
     },
@@ -89,6 +90,7 @@ export function Header({ tone }: HeaderProps) {
                     {!onWaitlistPage && (
                         <ButtonLink to={PAGE_HREF.waitlist} size="sm" className="hidden sm:inline-flex">Join the waitlist</ButtonLink>
                     )}
+                    <ThemeToggle tone={tone} />
                     <button
                         type="button"
                         onClick={() => setMenuOpen(open => !open)}

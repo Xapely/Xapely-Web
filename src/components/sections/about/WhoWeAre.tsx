@@ -12,7 +12,7 @@ const CHANNELS: readonly { icon: IconName; label: string }[] = [
 
 export function WhoWeAre() {
     return (
-        <section className="bg-paper py-24 lg:py-28">
+        <section className="bg-page py-24 lg:py-28">
             <Container>
                 <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
                     <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">
@@ -31,8 +31,8 @@ export function WhoWeAre() {
                             <li
                                 key={channel.label}
                                 className={cn(
-                                    'flex aspect-square flex-col items-center justify-center gap-3 rounded-full text-center font-semibold text-ledger',
-                                    index === 0 ? 'bg-paper shadow-panel ring-1 ring-line' : 'bg-mist',
+                                    'flex aspect-square flex-col items-center justify-center gap-3 rounded-full text-center font-semibold text-ink',
+                                    index === 0 ? 'bg-surface shadow-panel ring-1 ring-line' : 'bg-mist',
                                 )}
                             >
                                 <Icon name={channel.icon} className="size-7 text-brand" />

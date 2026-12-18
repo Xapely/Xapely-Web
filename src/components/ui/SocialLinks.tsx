@@ -21,11 +21,11 @@ export function SocialLinks({ size = 'md', className }: { size?: 'md' | 'lg'; cl
                         href={social.href}
                         aria-label={social.label}
                         className={cn(
-                            'grid place-items-center rounded-full bg-paper shadow-inset-line transition-transform hover:shadow-[inset_0_0_0_1px_var(--color-brand)] active:scale-95',
+                            'grid place-items-center rounded-full bg-surface shadow-inset-line transition-transform hover:shadow-[inset_0_0_0_1px_var(--color-brand)] active:scale-95',
                             size === 'md' ? 'size-9' : 'size-12 shadow-float',
                         )}
                     >
-                        <img src={social.icon} alt="" width={16} height={16} loading="lazy" className={cn('opacity-70', size === 'md' ? 'size-4' : 'size-5')} />
+                        <img src={social.icon} alt="" width={16} height={16} loading="lazy" className={cn('opacity-70 dark:invert', size === 'md' ? 'size-4' : 'size-5')} />
                     </a>
                 </li>
             ))}

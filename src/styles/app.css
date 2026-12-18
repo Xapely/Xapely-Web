@@ -3,6 +3,10 @@
 @source not "../../billing-email-template";
 @source not "../../otp-email-template";
 
+/* `dark:` follows the theme the site shows (data-theme on <html>, set before
+   first paint by the script in index.html), not only the device setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Xapely design tokens. The default Tailwind palette is switched off so
  * every colour on the landing page comes from this list.
@@ -14,16 +18,28 @@
 
     /* Orbit Blue, the brand colour */
     --color-brand: #3c83f6;
+    /* Link and emphasis text in brand blue (lightens at night). */
     --color-brand-strong: #2563d9;
+    /* Pressed/hovered brand fills under white text (same in both themes). */
+    --color-brand-press: #2563d9;
+    /* Light blue text on navy bands (same in both themes). */
     --color-brand-soft: #dce8fd;
+    /* Pale blue glow behind heroes and illustrations (deepens at night). */
+    --color-brand-glow: #dce8fd;
     --color-brand-ghost: #eef4fe;
 
-    /* Ledger navy for headings and dark sections */
+    /* Ledger navy: the dark bands, which stay dark in both themes */
     --color-ledger: #0a1b3d;
     --color-ledger-raised: #132a57;
     --color-ledger-line: #22396b;
 
-    /* Light surfaces and text */
+    /* Theme-aware roles. Light values here; night values in the
+       [data-theme="dark"] block at the end of this file. */
+    --color-ink: #0a1b3d;     /* headings and strong text */
+    --color-page: #ffffff;    /* section and page backgrounds */
+    --color-surface: #ffffff; /* cards, fields, chips */
+
+    /* Literal white: text and marks on navy or brand fills, both themes */
     --color-paper: #ffffff;
     --color-mist: #eef3fb;
     --color-line: #dde5f1;
@@ -42,11 +58,16 @@
     --radius-card: 1.25rem;
     --radius-control: 0.75rem;
 
-    /* Navy-tinted, layered shadows */
-    --shadow-float: 0 1px 2px rgb(10 27 61 / 0.06), 0 12px 32px -10px rgb(10 27 61 / 0.22);
-    --shadow-panel: 0 2px 6px rgb(10 27 61 / 0.04), 0 40px 80px -32px rgb(10 27 61 / 0.25);
+    /* Navy-tinted, layered shadows. The colours are tokens so night can
+       swap them (Tailwind inlines --shadow-* into utilities, but keeps var()). */
+    --color-shade-faint: rgb(10 27 61 / 0.04);
+    --color-shade-soft: rgb(10 27 61 / 0.06);
+    --color-shade: rgb(10 27 61 / 0.22);
+    --color-shade-deep: rgb(10 27 61 / 0.25);
+    --shadow-float: 0 1px 2px var(--color-shade-soft), 0 12px 32px -10px var(--color-shade);
+    --shadow-panel: 0 2px 6px var(--color-shade-faint), 0 40px 80px -32px var(--color-shade-deep);
     --shadow-brand: 0 1px 2px rgb(37 99 217 / 0.4), 0 10px 24px -8px rgb(60 131 246 / 0.6);
-    --shadow-inset-line: inset 0 0 0 1px rgb(221 229 241);
+    --shadow-inset-line: inset 0 0 0 1px var(--color-line);
 
     --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
@@ -59,11 +80,11 @@
     }
 
     body {
-        @apply overflow-x-clip bg-paper font-body text-body antialiased;
+        @apply overflow-x-clip bg-page font-body text-body antialiased;
     }
 
     h1, h2, h3 {
-        @apply font-display text-ledger tracking-[-0.03em] text-balance;
+        @apply font-display text-ink tracking-[-0.03em] text-balance;
     }
 
     :focus-visible {
@@ -105,9 +126,67 @@
         @apply text-brand;
     }
     .legal-prose strong {
-        @apply font-semibold text-ledger;
+        @apply font-semibold text-ink;
     }
     .legal-prose a {
-        @apply rounded-sm font-medium text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand-strong active:text-ledger;
+        @apply rounded-sm font-medium text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand-strong active:text-ink;
     }
+}
+
+/* ---------------------------------------------------------------------------
+   Night. Orbit's own night blues rather than grey or black: the page is the
+   deep navy of the sky behind the orbit, cards sit one step up, and the navy
+   bands (ledger) now read as lit panels a shade brighter than the page.
+
+   Contrast on the page (#070e1e): ink 16.6:1, body 10.6:1, muted 6.0:1
+   (5.5:1 on cards), brand-strong links 9.0:1, brand blue 4.9:1.
+
+   Unlayered and last, so it wins over the @theme values above. Screen only:
+   printed pages stay light.
+--------------------------------------------------------------------------- */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --color-ink: #eaf0fb;
+        --color-page: #070e1e;
+        --color-surface: #0f1a31;
+        --color-mist: #0a1428;
+        --color-line: #1e2c49;
+        --color-body: #b6c2da;
+        --color-muted: #8593af;
+        --color-brand-strong: #8db8ff;
+        --color-brand-glow: #16305c;
+        --color-brand-ghost: #12213f;
+        --color-paid-soft: #0e2a22;
+
+        --color-shade-faint: rgb(0 0 0 / 0.3);
+        --color-shade-soft: rgb(0 0 0 / 0.4);
+        --color-shade: rgb(0 0 0 / 0.6);
+        --color-shade-deep: rgb(0 0 0 / 0.7);
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Switching themes: the new sky spreads out from the toggle as a widening
+   circle, like a planet's orbit opening up. ThemeToggle sets the centre and
+   radius. Without the View Transitions API, or with reduced motion, the
+   switch is instant.
+--------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    animation: theme-orbit-open 560ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@keyframes theme-orbit-open {
+    from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
+    to { clip-path: circle(var(--theme-r, 150%) at var(--theme-x, 50%) var(--theme-y, 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root) { animation: none; }
 }

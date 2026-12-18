@@ -13,7 +13,7 @@ type Shape = 'bar' | 'pill';
 const fieldShell = cva('flex flex-col gap-2 sm:flex-row sm:items-center', {
     variants: {
         tone: {
-            light: 'bg-paper ring-1 ring-line focus-within:ring-brand',
+            light: 'bg-surface ring-1 ring-line focus-within:ring-brand',
             dark: 'bg-ledger-raised ring-1 ring-ledger-line focus-within:ring-brand',
         },
         shape: {
@@ -27,7 +27,7 @@ const fieldShell = cva('flex flex-col gap-2 sm:flex-row sm:items-center', {
 const input = cva('h-12 w-full min-w-0 bg-transparent px-4 text-[0.9375rem] outline-none', {
     variants: {
         tone: {
-            light: 'text-ledger placeholder:text-muted',
+            light: 'text-ink placeholder:text-muted',
             dark: 'text-paper placeholder:text-on-dark/70',
         },
         shape: {
@@ -62,7 +62,7 @@ function Field({ label, tone, shape, ...inputProps }: FieldProps) {
             <label
                 htmlFor={id}
                 className={shape === 'pill'
-                    ? 'absolute -top-2 left-5 bg-paper px-1.5 text-xs font-medium text-ledger'
+                    ? 'absolute -top-2 left-5 bg-surface px-1.5 text-xs font-medium text-ink'
                     : 'sr-only'}
             >
                 {label}
@@ -105,7 +105,7 @@ export function WaitlistForm({ source, tone = 'light', shape = 'bar', note }: Wa
             <div
                 role="status"
                 className={tone === 'light'
-                    ? 'flex items-start gap-3 rounded-[1rem] bg-paid-soft p-4 text-ledger'
+                    ? 'flex items-start gap-3 rounded-[1rem] bg-paid-soft p-4 text-ink'
                     : 'flex items-start gap-3 rounded-[1rem] bg-paid/15 p-4 text-paper ring-1 ring-paid/40'}
             >
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paid text-paper">

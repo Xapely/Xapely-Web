@@ -19,13 +19,13 @@ const effectiveDate = new Date(`${termsVersion}T00:00:00Z`).toLocaleDateString('
     timeZone: 'UTC',
 });
 
-const relatedLink = 'rounded-sm font-semibold text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand-strong active:text-ledger';
+const relatedLink = 'rounded-sm font-semibold text-brand-strong underline decoration-brand/40 underline-offset-4 hover:decoration-brand-strong active:text-ink';
 
 /** Page body for /terms and /privacy: a title band, then the policy text at a comfortable reading width. */
 export function LegalDocument({ title, related, children }: LegalDocumentProps) {
     return (
         <>
-            <section className="border-b border-line bg-[radial-gradient(80%_120%_at_0%_0%,var(--color-brand-ghost)_0%,transparent_60%),linear-gradient(180deg,var(--color-paper),var(--color-mist))] py-14 lg:py-20">
+            <section className="border-b border-line bg-[radial-gradient(80%_120%_at_0%_0%,var(--color-brand-ghost)_0%,transparent_60%),linear-gradient(180deg,var(--color-surface),var(--color-mist))] py-14 lg:py-20">
                 <Container>
                     <div className="max-w-[68ch]">
                         <h1 className="text-[2.5rem] leading-[1.05] font-semibold sm:text-[3.25rem]">{title}</h1>

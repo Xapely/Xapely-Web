@@ -38,7 +38,7 @@ export function AboutHero() {
                         className="relative mt-12 flex w-full max-w-68 flex-col gap-4 rounded-card bg-paper/10 p-3 text-paper ring-1 ring-paper/20 backdrop-blur-md transition-transform duration-300 ease-spring hover:-translate-y-1 active:translate-y-0 lg:absolute lg:top-16 lg:right-16 lg:mt-0"
                     >
                         <span className="block overflow-hidden rounded-control bg-mist">
-                            <img src={missionImageUrl} alt="" width={1000} height={515} className="aspect-[4/3] w-full object-cover object-[center_35%] mix-blend-multiply" />
+                            <img src={missionImageUrl} alt="" width={1000} height={515} className="aspect-[4/3] w-full object-cover object-[center_35%] mix-blend-multiply dark:mix-blend-screen dark:invert dark:hue-rotate-180" />
                         </span>
                         <span className="flex items-end justify-between gap-3 px-1 pb-1">
                             <span className="text-sm leading-[1.5] font-semibold">Orbit, our first product: invoicing that gets you paid</span>
@@ -47,11 +47,11 @@ export function AboutHero() {
                     </Link>
                 </div>
 
-                <dl className="relative z-10 mx-auto -mt-px grid gap-6 rounded-b-panel bg-paper px-8 py-8 shadow-panel sm:grid-cols-3 lg:-mt-28 lg:mr-0 lg:w-176 lg:rounded-tl-panel lg:rounded-br-none lg:rounded-bl-panel lg:px-10 lg:shadow-none">
+                <dl className="relative z-10 mx-auto -mt-px grid gap-6 rounded-b-panel bg-surface px-8 py-8 shadow-panel sm:grid-cols-3 lg:-mt-28 lg:mr-0 lg:w-176 lg:rounded-tl-panel lg:rounded-br-none lg:rounded-bl-panel lg:px-10 lg:shadow-none">
                     {FACTS.map(fact => (
                         <div key={fact.value} className="flex flex-col-reverse">
                             <dt className="mt-2 text-sm leading-[1.6] text-muted">{fact.label}</dt>
-                            <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-ledger">{fact.value}</dd>
+                            <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-ink">{fact.value}</dd>
                         </div>
                     ))}
                 </dl>

@@ -13,9 +13,10 @@ const buttonStyles = cva(
     {
         variants: {
             intent: {
-                primary: 'bg-brand text-paper shadow-brand hover:bg-brand-strong focus-visible:outline-brand',
-                dark: 'bg-ledger text-paper hover:bg-ledger-raised focus-visible:outline-ledger',
-                light: 'bg-paper text-ledger shadow-inset-line hover:bg-brand-ghost focus-visible:outline-brand',
+                primary: 'bg-brand text-paper shadow-brand hover:bg-brand-press focus-visible:outline-brand',
+                dark: 'bg-ink text-page hover:bg-ink/85 focus-visible:outline-ink',
+                light: 'bg-paper text-ledger hover:bg-paper/90 focus-visible:outline-paper',
+                subtle: 'bg-surface text-ink shadow-inset-line hover:bg-brand-ghost focus-visible:outline-brand',
                 onDark: 'bg-paper/10 text-paper ring-1 ring-paper/20 hover:bg-paper/15 focus-visible:outline-paper',
             },
             size: {

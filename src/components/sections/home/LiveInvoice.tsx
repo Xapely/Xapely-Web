@@ -81,11 +81,11 @@ export function LiveInvoice() {
                 </div>
             </div>
 
-            <div aria-hidden="true" className="relative z-10 rounded-card bg-paper p-5 shadow-panel ring-1 ring-line">
+            <div aria-hidden="true" className="relative z-10 rounded-card bg-surface p-5 shadow-panel ring-1 ring-line">
                 <div className="flex items-center gap-3">
                     <span className="grid size-10 place-items-center rounded-control bg-brand-ghost font-display font-semibold text-brand">AK</span>
                     <div>
-                        <p className="font-semibold text-ledger">Ada’s Kitchen</p>
+                        <p className="font-semibold text-ink">Ada’s Kitchen</p>
                         <p className="text-xs text-muted">Invoice #1042</p>
                     </div>
                     <span className="ml-auto grid text-xs font-semibold">
@@ -106,13 +106,13 @@ export function LiveInvoice() {
 
                 <div className="mt-5 rounded-control bg-mist p-4">
                     <p className="text-xs text-muted">Amount due</p>
-                    <p className="mt-1 font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] text-ledger tabular-nums">₦1,250,000</p>
+                    <p className="mt-1 font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] text-ink tabular-nums">₦1,250,000</p>
                     <p className="mt-2 text-xs text-muted">Due 24 October 2026</p>
                 </div>
 
                 <dl className="mt-4 space-y-2.5 text-sm">
-                    <div className="flex justify-between"><dt>Catering for 40 guests</dt><dd className="text-ledger tabular-nums">₦1,000,000</dd></div>
-                    <div className="flex justify-between"><dt>Delivery and setup</dt><dd className="text-ledger tabular-nums">₦250,000</dd></div>
+                    <div className="flex justify-between"><dt>Catering for 40 guests</dt><dd className="text-ink tabular-nums">₦1,000,000</dd></div>
+                    <div className="flex justify-between"><dt>Delivery and setup</dt><dd className="text-ink tabular-nums">₦250,000</dd></div>
                 </dl>
 
                 <div className="mt-5 grid grid-cols-3 gap-1.5">
@@ -127,7 +127,7 @@ export function LiveInvoice() {
                                     )}
                                 />
                             </div>
-                            <p className={cn('mt-1.5 text-[0.6875rem]', i <= current ? 'text-ledger' : 'text-muted')}>{label}</p>
+                            <p className={cn('mt-1.5 text-[0.6875rem]', i <= current ? 'text-ink' : 'text-muted')}>{label}</p>
                         </div>
                     ))}
                 </div>
@@ -155,7 +155,7 @@ export function LiveInvoice() {
                         <div
                             key={s.toast.title}
                             className={cn(
-                                'col-start-1 row-start-1 flex w-62 items-center gap-3 rounded-[1rem] bg-paper p-3 shadow-float ring-1 ring-line',
+                                'col-start-1 row-start-1 flex w-62 items-center gap-3 rounded-[1rem] bg-surface p-3 shadow-float ring-1 ring-line',
                                 'transition-[opacity,transform] duration-500 ease-spring',
                                 i === current ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
                             )}
@@ -164,7 +164,7 @@ export function LiveInvoice() {
                                 <Icon name={s.toast.icon} className="size-4.5" />
                             </span>
                             <span>
-                                <span className="block text-sm font-semibold text-ledger">{s.toast.title}</span>
+                                <span className="block text-sm font-semibold text-ink">{s.toast.title}</span>
                                 <span className="block text-xs text-muted">{s.toast.body}</span>
                             </span>
                         </div>

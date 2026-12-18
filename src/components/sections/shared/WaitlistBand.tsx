@@ -13,7 +13,7 @@ interface WaitlistBandProps {
 /** Closing call to action that sends people to the waitlist page. */
 export function WaitlistBand({ title, body, points }: WaitlistBandProps) {
     return (
-        <section className="bg-paper pb-24 lg:pb-28">
+        <section className="bg-page pb-24 lg:pb-28">
             <Container>
                 <DarkPanel>
                     <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">

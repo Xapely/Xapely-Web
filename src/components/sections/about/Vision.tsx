@@ -5,7 +5,7 @@ import { Container } from '../../ui/Container';
 
 export function Vision() {
     return (
-        <section className="bg-paper pb-24 lg:pb-28">
+        <section className="bg-page pb-24 lg:pb-28">
             <Container>
                 <div className="grid overflow-hidden rounded-panel bg-mist ring-1 ring-line lg:grid-cols-2">
                     <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
@@ -15,7 +15,7 @@ export function Vision() {
                         </p>
                         <ButtonLink to={PAGE_HREF.home} intent="dark" className="mt-8 self-start">See what Orbit does</ButtonLink>
                     </div>
-                    <div className="m-3 grid place-items-center rounded-card bg-[radial-gradient(80%_80%_at_50%_40%,var(--color-brand-soft),var(--color-brand-ghost))] p-8 sm:p-12">
+                    <div className="m-3 grid place-items-center rounded-card bg-[radial-gradient(80%_80%_at_50%_40%,var(--color-brand-glow),var(--color-brand-ghost))] p-8 sm:p-12">
                         <img
                             src={visionImageUrl}
                             alt="Illustration of a team lifting a growth arrow together"
