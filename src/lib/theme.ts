@@ -9,7 +9,7 @@ export type Theme = 'light' | 'dark';
 export const THEME_KEY = 'xapely.theme';
 
 /** Browser chrome colour per theme: the header's mist in each. */
-const CHROME: Record<Theme, string> = { light: '#eef3fb', dark: '#0a1428' };
+const CHROME: Record<Theme, string> = { light: '#eef3fb', dark: '#121c34' };
 
 export function readTheme(): Theme {
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';

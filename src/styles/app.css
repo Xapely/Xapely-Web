@@ -134,12 +134,12 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Night. Orbit's own night blues rather than grey or black: the page is the
-   deep navy of the sky behind the orbit, cards sit one step up, and the navy
-   bands (ledger) now read as lit panels a shade brighter than the page.
+   Night. Orbit's own night blues, matching the app: a lifted navy rather
+   than near-black, so text, borders and cards are easy to see. Cards sit
+   one step up from the page, and the navy bands (ledger) read as lit panels.
 
-   Contrast on the page (#070e1e): ink 16.6:1, body 10.6:1, muted 6.0:1
-   (5.5:1 on cards), brand-strong links 9.0:1, brand blue 4.9:1.
+   Contrast on the page (#0e172d): ink 16.0:1, body 11.0:1, muted 8.0:1
+   (7.0:1 on cards), brand-strong links 9.6:1.
 
    Unlayered and last, so it wins over the @theme values above. Screen only:
    printed pages stay light.
@@ -147,30 +147,33 @@
 @media screen {
     :root[data-theme="dark"] {
         color-scheme: dark;
-        --color-ink: #eaf0fb;
-        --color-page: #070e1e;
-        --color-surface: #0f1a31;
-        --color-mist: #0a1428;
-        --color-line: #1e2c49;
-        --color-body: #b6c2da;
-        --color-muted: #8593af;
-        --color-brand-strong: #8db8ff;
-        --color-brand-glow: #16305c;
-        --color-brand-ghost: #12213f;
-        --color-paid-soft: #0e2a22;
+        --color-ink: #eef3fc;
+        --color-page: #0e172d;
+        --color-surface: #17233f;
+        --color-mist: #121c34;
+        --color-line: #2a3b62;
+        --color-body: #c3cde0;
+        --color-muted: #a9b6cf;
+        --color-brand-strong: #9cc2ff;
+        --color-brand-glow: #1e3a6e;
+        --color-brand-ghost: #1a2b4e;
+        --color-paid-soft: #133326;
 
-        --color-shade-faint: rgb(0 0 0 / 0.3);
-        --color-shade-soft: rgb(0 0 0 / 0.4);
-        --color-shade: rgb(0 0 0 / 0.6);
-        --color-shade-deep: rgb(0 0 0 / 0.7);
+        --color-shade-faint: rgb(0 0 0 / 0.2);
+        --color-shade-soft: rgb(0 0 0 / 0.28);
+        --color-shade: rgb(0 0 0 / 0.42);
+        --color-shade-deep: rgb(0 0 0 / 0.55);
     }
 }
 
 /* ---------------------------------------------------------------------------
-   Switching themes: the new sky spreads out from the toggle as a widening
-   circle, like a planet's orbit opening up. ThemeToggle sets the centre and
-   radius. Without the View Transitions API, or with reduced motion, the
-   switch is instant.
+   Switching themes, from the toggle (ThemeToggle sets --theme-x/y/r and
+   data-theme-switch on <html> for the length of the transition):
+    - to dark: the dark pulls the light in. The old, light page shrinks into
+      the toggle, speeding up as it goes, over the dark page beneath it.
+    - to light: the light pushes the dark away. The new, light page bursts
+      out of the toggle and slows as it reaches the edges.
+   Without the View Transitions API, or with reduced motion, it is instant.
 --------------------------------------------------------------------------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -178,15 +181,29 @@
     mix-blend-mode: normal;
 }
 
-::view-transition-new(root) {
-    animation: theme-orbit-open 560ms cubic-bezier(0.7, 0, 0.2, 1);
+:root[data-theme-switch="light"]::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-push 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+:root[data-theme-switch="light"]::view-transition-old(root) { z-index: 1; }
 
-@keyframes theme-orbit-open {
+:root[data-theme-switch="dark"]::view-transition-old(root) {
+    z-index: 2;
+    animation: theme-pull 560ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+:root[data-theme-switch="dark"]::view-transition-new(root) { z-index: 1; }
+
+@keyframes theme-push {
     from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
     to { clip-path: circle(var(--theme-r, 150%) at var(--theme-x, 50%) var(--theme-y, 0)); }
 }
 
+@keyframes theme-pull {
+    from { clip-path: circle(var(--theme-r, 150%) at var(--theme-x, 50%) var(--theme-y, 0)); }
+    to { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    ::view-transition-new(root) { animation: none; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none !important; }
 }

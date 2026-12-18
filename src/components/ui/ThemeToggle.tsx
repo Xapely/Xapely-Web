@@ -17,7 +17,7 @@ const toggle = cva(
 
 const icon = 'absolute size-5';
 
-type StartViewTransition = (update: () => void) => unknown;
+type StartViewTransition = (update: () => void) => { finished?: Promise<void> } | undefined;
 
 /**
  * Day and night. By day a sun; by night a ringed planet, Orbit's own mark.
@@ -45,7 +45,13 @@ export function ThemeToggle({ tone = 'light', className }: { tone?: 'light' | 'd
         root.setProperty('--theme-x', `${x}px`);
         root.setProperty('--theme-y', `${y}px`);
         root.setProperty('--theme-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-        start.call(document, () => applyTheme(next));
+        // Picks the motion in app.css: dark pulls the light in, light pushes out.
+        const html = document.documentElement;
+        html.setAttribute('data-theme-switch', next);
+        const transition = start.call(document, () => applyTheme(next));
+        const done = () => html.removeAttribute('data-theme-switch');
+        if (transition?.finished) transition.finished.then(done, done);
+        else done();
     }
 
     const motion = animated ? 'transition-[opacity,transform] duration-500 ease-spring' : '';
