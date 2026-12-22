@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { cva } from 'class-variance-authority';
 import { applyTheme, readTheme, subscribeTheme, type Theme } from '../../lib/theme';
 import { cn } from '../../lib/cn';
+import { OrbitMark } from './OrbitMark';
 
 const toggle = cva(
     'relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full ring-1 transition-transform duration-200 ease-spring active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2',
@@ -20,7 +21,7 @@ const icon = 'absolute size-5';
 type StartViewTransition = (update: () => void) => { finished?: Promise<void> } | undefined;
 
 /**
- * Day and night. By day a sun; by night a ringed planet, Orbit's own mark.
+ * Day and night. By day a sun; by night the Orbit mark.
  * The switch is a view transition: the new sky opens out from the button as
  * a widening circle (styles/app.css). Without the API, or with reduced
  * motion, it switches at once.
@@ -65,14 +66,8 @@ export function ThemeToggle({ tone = 'light', className }: { tone?: 'light' | 'd
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
             </svg>
-            {/* Night: a planet with its orbit ring. */}
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" strokeLinecap="round"
-                className={cn(icon, motion, theme === 'dark' ? 'opacity-100' : '-rotate-90 scale-50 opacity-0')}>
-                {/* The ring runs behind the planet, then its near half crosses in front. */}
-                <ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-24 12 12)" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="12" cy="12" r="5" className="fill-brand" />
-                <path d="M2 12a10 3.6 0 0 0 20 0" transform="rotate(-24 12 12)" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
+            {/* Night: the Orbit mark. */}
+            <OrbitMark className={cn(icon, 'h-auto w-5.5', motion, theme === 'dark' ? 'opacity-100' : '-rotate-90 scale-50 opacity-0')} />
         </button>
     );
 }
