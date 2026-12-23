@@ -7,11 +7,11 @@
     <title>Xapely | Orbit invoicing for growing businesses</title>
     <meta name="description" content="Orbit by Xapely: create compliant invoices, send them on WhatsApp or email, and get paid by card, USSD or bank transfer. Join the waitlist.">
     <link rel="canonical" href="https://xapely.com/">
-    <meta name="theme-color" content="#eef3fb">
+    <meta name="theme-color" content="#ffffff">
     <meta name="color-scheme" content="light dark">
-    <!-- Sets the theme before first paint so the page never flashes the wrong one:
-         a saved choice wins, otherwise the device setting. Kept in step with src/lib/theme.ts. -->
-    <script>(function(){try{var t=localStorage.getItem("xapely.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="dark"?"#121c34":"#eef3fb")}catch(e){document.documentElement.dataset.theme="light"}})();</script>
+    <!-- Sets the theme before first paint so the page never flashes the wrong one.
+         The site is light unless the visitor has switched it. Kept in step with src/lib/theme.ts. -->
+    <script>(function(){try{var t=localStorage.getItem("xapely.theme")==="dark"?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="dark"?"#0a1b3d":"#ffffff")}catch(e){document.documentElement.dataset.theme="light"}})();</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:site_name" content="Xapely">
     <meta property="og:type" content="website">

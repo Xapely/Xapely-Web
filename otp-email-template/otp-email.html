@@ -3,80 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
     <title>Your OTP Code</title>
 </head>
-<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif; background-color: #f9fafb;">
-    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-        <!-- Email Container -->
-        <div style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08); overflow: hidden;">
-            
-            <!-- Header -->
-            <div style="background-color: #ffffff; padding: 40px 20px; text-align: center;">
-                <h1 style="margin: 0; color: #111827; font-size: 28px; font-weight: 700;">Xapely</h1>
-                <p style="margin: 10px 0 0; color: #374151; font-size: 14px;">Secure Verification</p>
-            </div>
+<body style="margin: 0; padding: 0; background-color: #EEF2F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EEF2F9"><tr><td align="center" style="padding: 32px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width: 600px; background-color: #FFFFFF; border-radius: 12px; overflow: hidden;">
 
-            <!-- Content -->
-            <div style="padding: 40px 30px;">
-                
-                <!-- Greeting -->
-                <p style="margin: 0 0 20px; color: #111827; font-size: 16px; line-height: 1.6;">
-                    Hello,
-                </p>
+            <!-- Who it's from -->
+            <tr><td style="padding: 24px 28px 22px; color: #0A1B3D; font-size: 20px; font-weight: 700;">Xapely</td></tr>
 
-                <!-- Main Message -->
-                <p style="margin: 0 0 30px; color: #374151; font-size: 15px; line-height: 1.6;">
-                    We received a request to verify your identity. Use the one-time password (OTP) below to complete your verification. This code will expire in <strong>10 minutes</strong>.
-                </p>
+            <!-- The code -->
+            <tr><td bgcolor="#0A1B3D" style="padding: 32px 28px 34px; background-color: #0A1B3D; color: #FFFFFF;">
+                <h1 style="margin: 0; color: #FFFFFF; font-size: 28px; line-height: 1.2; letter-spacing: -0.4px; font-weight: 700;">Your OTP Code</h1>
+                <p style="margin: 24px 0 0; color: #FFFFFF; font-size: 42px; line-height: 1.1; letter-spacing: 5px; font-weight: 700; word-break: break-all;">{{OTP_CODE}}</p>
+                <p style="margin: 10px 0 0; color: #FFFFFF; font-size: 15px; line-height: 1.5;">This code will expire in <strong>10 minutes</strong>.</p>
+            </td></tr>
 
-                <!-- OTP Code Box -->
-                <div style="background-color: #f8fbff; border: 2px solid #2A7AF6; border-radius: 8px; padding: 30px; text-align: center; margin: 30px 0;">
-                    <p style="margin: 0 0 15px; color: #9CA3AF; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Your OTP Code</p>
-                    <div style="font-size: 42px; font-weight: 700; color: #2A7AF6; letter-spacing: 8px; font-family: 'Courier New', monospace; word-break: break-all;">
-                        {{OTP_CODE}}
-                    </div>
-                </div>
+            <!-- Message -->
+            <tr><td style="padding: 30px 28px 28px; color: #3F4D69; font-size: 16px; line-height: 1.6;">
+                <p style="margin: 0 0 14px;">Hello,</p>
+                <p style="margin: 0 0 14px;">We received a request to verify your identity. Use the one-time password (OTP) above to complete your verification.</p>
+                <p style="margin: 0 0 14px;"><strong style="color: #0A1B3D;">Never share this code with anyone.</strong> Xapely staff will never ask for your OTP code.</p>
+                <p style="margin: 0 0 14px;">If you didn't request this code, please ignore this email or <a href="{{SUPPORT_URL}}" style="color: #2563D9;">contact support</a> immediately.</p>
+                <p style="margin: 0; font-size: 14px;">To verify with a link instead, copy this into your browser: <span style="word-break: break-all;">{{VERIFICATION_LINK}}</span></p>
+            </td></tr>
+        </table>
 
-                <!-- Warning -->
-                <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 4px; margin: 25px 0;">
-                    <p style="margin: 0; color: #92400e; font-size: 13px; line-height: 1.5;">
-                        <strong>Security Notice:</strong> Never share this code with anyone. Xapely staff will never ask for your OTP code.
-                    </p>
-                </div>
-
-                <!-- Additional Info -->
-                <p style="margin: 25px 0; color: #6b7280; font-size: 13px; line-height: 1.6;">
-                    If you didn't request this code, please ignore this email or <a href="{{SUPPORT_URL}}" style="color: #2A7AF6; text-decoration: none; font-weight: 600;">contact support</a> immediately.
-                </p>
-
-                <!-- Footer Divider -->
-                <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
-
-                <!-- Footer Message -->
-                <p style="margin: 0; color: #9CA3AF; font-size: 12px; line-height: 1.6; text-align: center;">
-                    This is an automated message. Please do not reply to this email.
-                </p>
-            </div>
-
-            <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px 30px; border-top: 1px solid #e5e7eb; text-align: center;">
-                <p style="margin: 0 0 10px; color: #6b7280; font-size: 12px;">
-                    © 2025 Xapely. All rights reserved.
-                </p>
-                <div style="margin-top: 10px;">
-                    <a href="{{WEBSITE_URL}}" style="color: #2A7AF6; text-decoration: none; font-size: 12px; margin: 0 10px;">Website</a>
-                    <span style="color: #e5e7eb;">•</span>
-                    <a href="{{PRIVACY_URL}}" style="color: #2A7AF6; text-decoration: none; font-size: 12px; margin: 0 10px;">Privacy</a>
-                    <span style="color: #e5e7eb;">•</span>
-                    <a href="{{TERMS_URL}}" style="color: #2A7AF6; text-decoration: none; font-size: 12px; margin: 0 10px;">Terms</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Spacer -->
-        <p style="margin-top: 20px; color: #9CA3AF; font-size: 11px; text-align: center; line-height: 1.5;">
-            If the button above does not work, copy and paste this link into your browser: {{VERIFICATION_LINK}}
-        </p>
-    </div>
+        <!-- Footer -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px;"><tr><td style="padding: 20px 28px 0; color: #56647F; font-size: 13px; line-height: 1.7;">
+            This is an automated message. Please do not reply to this email.<br>
+            © 2026 Xapely. All rights reserved. &nbsp;
+            <a href="{{WEBSITE_URL}}" style="color: #56647F;">Website</a> &nbsp;
+            <a href="{{PRIVACY_URL}}" style="color: #56647F;">Privacy</a> &nbsp;
+            <a href="{{TERMS_URL}}" style="color: #56647F;">Terms</a>
+        </td></tr></table>
+    </td></tr></table>
 </body>
 </html>

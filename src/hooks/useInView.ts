@@ -9,7 +9,8 @@ export function useInView(ref: RefObject<Element | null>): boolean {
         const element = ref.current;
         if (!element) return;
 
-        const observer = new IntersectionObserver(([entry]) => setOnScreen(entry?.isIntersecting ?? false));
+        // A fast scroll can deliver several records at once; the last is the current one.
+        const observer = new IntersectionObserver(entries => setOnScreen(entries[entries.length - 1]?.isIntersecting ?? false));
         observer.observe(element);
         return () => observer.disconnect();
     }, [ref]);

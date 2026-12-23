@@ -4,15 +4,15 @@ import { cn } from '../../../lib/cn';
 import { CONTACT_EMAIL } from '../../layout/navigation';
 import { Button } from '../../ui/Button';
 import { fieldControl, FormField } from '../../ui/FormField';
-import { Icon, type IconName } from '../../ui/Icon';
+import { Icon } from '../../ui/Icon';
 
 const TOPICS = ['A question about Orbit', 'Pricing', 'Working with Xapely', 'Press', 'Something else'] as const;
 
 type Audience = 'solo' | 'team';
 
-const AUDIENCES: readonly { value: Audience; icon: IconName; title: string; body: string }[] = [
-    { value: 'solo', icon: 'invoice', title: 'I work for myself', body: 'Freelancer or sole trader sending my own invoices.' },
-    { value: 'team', icon: 'users', title: 'I’m part of a team', body: 'A business with people who invoice or chase payments.' },
+const AUDIENCES: readonly { value: Audience; title: string; body: string }[] = [
+    { value: 'solo', title: 'I work for myself', body: 'Freelancer or sole trader sending my own invoices.' },
+    { value: 'team', title: 'I’m part of a team', body: 'A business with people who invoice or chase payments.' },
 ];
 
 interface ContactValues {
@@ -70,7 +70,7 @@ export function ContactForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="grid gap-6">
+        <form method="post" onSubmit={handleSubmit} noValidate className="grid gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
                 <FormField label="First name" error={errors.firstName}>
                     {({ id, describedBy }) => (
@@ -112,24 +112,18 @@ export function ContactForm() {
                 )}
             </FormField>
 
-            <fieldset className="grid gap-3">
+            <fieldset className="grid gap-3 sm:grid-cols-2">
                 <legend className="mb-2 text-sm font-semibold text-ink">Which sounds like you?</legend>
                 {AUDIENCES.map(option => (
                     <label
                         key={option.value}
-                        className="flex cursor-pointer items-center gap-4 rounded-card bg-surface p-4 shadow-inset-line transition-transform active:scale-[0.99] has-checked:shadow-[inset_0_0_0_2px_var(--color-ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand hover:bg-brand-ghost/50"
+                        className="flex cursor-pointer items-start gap-3 rounded-control bg-surface p-4 ring-1 ring-field-line ring-inset hover:ring-ink has-checked:bg-brand-ghost has-checked:ring-2 has-checked:ring-brand-strong has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-strong"
                     >
                         <input type="radio" name="audience" value={option.value} checked={values.audience === option.value}
-                            onChange={() => update('audience', option.value)} className="peer sr-only" />
-                        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-ghost text-brand">
-                            <Icon name={option.icon} className="size-5" />
-                        </span>
+                            onChange={() => update('audience', option.value)} className="mt-1 size-4.5 shrink-0 accent-brand-strong outline-none" />
                         <span className="flex-1">
                             <span className="block font-semibold text-ink">{option.title}</span>
-                            <span className="block text-sm leading-[1.5]">{option.body}</span>
-                        </span>
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full text-transparent shadow-inset-line peer-checked:bg-ledger peer-checked:text-paper peer-checked:shadow-none">
-                            <Icon name="check" className="size-3.5" />
+                            <span className="mt-0.5 block text-sm leading-[1.5]">{option.body}</span>
                         </span>
                     </label>
                 ))}
@@ -144,9 +138,9 @@ export function ContactForm() {
                 )}
             </FormField>
 
-            <Button type="submit" intent="dark" className="h-13 w-full">Write the email</Button>
+            <Button type="submit" className="justify-self-start px-8">Write the email</Button>
 
-            <p aria-live="polite" className="text-center text-sm leading-[1.6]">
+            <p aria-live="polite" className="text-sm leading-[1.6]">
                 {opened
                     ? <>Your email app should now be open with your message. If it didn’t open, write to us at <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>.</>
                     : <>This opens your email app with the message ready to send to {CONTACT_EMAIL}.</>}

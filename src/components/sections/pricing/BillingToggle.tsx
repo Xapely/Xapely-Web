@@ -7,32 +7,28 @@ interface BillingToggleProps {
     onChange: (period: BillingPeriod) => void;
 }
 
-export function BillingToggle({ period, onChange }: BillingToggleProps) {
-    const annual = period === 'annual';
+const OPTIONS: readonly { value: BillingPeriod; label: string; note?: string }[] = [
+    { value: 'monthly', label: 'Monthly' },
+    { value: 'annual', label: 'Annually', note: '2 months free' },
+];
 
+export function BillingToggle({ period, onChange }: BillingToggleProps) {
     return (
-        <div className="flex items-center justify-center gap-3 text-sm font-medium">
-            <span className={annual ? 'text-on-dark' : 'text-paper'}>Monthly</span>
-            <button
-                type="button"
-                role="switch"
-                aria-checked={annual}
-                aria-label="Bill annually"
-                onClick={() => onChange(annual ? 'monthly' : 'annual')}
-                className={cn(
-                    'relative h-8 w-14 rounded-full p-1 transition-transform active:scale-95 focus-visible:outline-paper',
-                    annual ? 'bg-brand shadow-brand' : 'bg-ledger-line',
-                )}
-            >
-                <span
+        <fieldset className="inline-grid grid-cols-[auto_auto] rounded-control ring-1 ring-field-line ring-inset">
+            <legend className="sr-only">Billing period</legend>
+            {OPTIONS.map(option => (
+                <label
+                    key={option.value}
                     className={cn(
-                        'block size-6 rounded-full bg-paper transition-transform duration-300 ease-spring',
-                        annual ? 'translate-x-6' : 'translate-x-0',
+                        'flex min-h-12 cursor-pointer flex-wrap items-center gap-x-2 rounded-control px-5 py-2 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-strong',
+                        period === option.value ? 'bg-brand-press text-paper' : 'text-ink hover:bg-mist',
                     )}
-                />
-            </button>
-            <span className={annual ? 'text-paper' : 'text-on-dark'}>Annually</span>
-            <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold text-brand-soft ring-1 ring-brand/60">2 months free</span>
-        </div>
+                >
+                    <input type="radio" name="billing-period" value={option.value} checked={period === option.value} onChange={() => onChange(option.value)} className="sr-only" />
+                    {option.label}
+                    {option.note && <span className="text-sm font-medium">{option.note}</span>}
+                </label>
+            ))}
+        </fieldset>
     );
 }

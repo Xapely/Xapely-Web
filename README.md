@@ -24,13 +24,14 @@ A single-page React app. React Router handles every route in the browser, with c
 | `src/main.tsx` | Mounts the app: global styles, `WaitlistProvider`, router. |
 | `src/router.tsx` | Route table, built from `PAGES` in `navigation.ts`, plus the 404 route. |
 | `src/components/pages/` | One component per page, including `NotFoundPage`. |
-| `src/components/sections/` | Page sections, grouped by page. `shared/` holds sections several pages use. |
+| `src/components/sections/` | Page sections, grouped by page. |
 | `src/components/layout/` | Header, footer, `SiteLayout`, `RootLayout`, and `navigation.ts` (every page's URL, title and description; the contact email and the address). |
 | `src/hooks/usePageMeta.ts` | Updates the title, description, canonical URL and `og:` tags when the route changes. |
-| `src/components/ui/` | Building blocks: `Button`, `Container`, `Icon`, `CheckList`, `FormField`, `DarkPanel`, `OrbitRings`, `SocialLinks`. |
+| `src/components/ui/` | Building blocks: `Split` (text beside a soft panel), `OrbitRings`, `Button`, `Container`, `Icon`, `CheckList`, `FormField`, `SocialLinks`. |
+| `src/components/scenes/` | Drawings of the product (dashboard, phones, invoice, client list), built in code with sample data. |
 | `src/components/waitlist/` | `WaitlistProvider` (shared state for every waitlist form) and `WaitlistForm`. |
 | `src/content/orbit.ts` | Orbit's features grouped by area, and the **draft** plans and prices. |
-| `src/styles/app.css` | Design tokens (`@theme`). Tailwind's default palette is switched off, so use these tokens. |
+| `src/styles/app.css` | Design tokens (`@theme`). Tailwind's default palette is switched off, so use these tokens. The visual rules are in `DESIGN.md`. |
 
 ## Waitlist
 

@@ -1,52 +1,45 @@
 import { SiteLayout } from '../layout/SiteLayout';
 import { CONTACT_EMAIL, PAGES } from '../layout/navigation';
-import { OrbitDashboard } from '../mocks/OrbitDashboard';
+import { ChatPhone } from '../scenes/Phone';
 import { ContactForm } from '../sections/contact/ContactForm';
-import { Container } from '../ui/Container';
-import { Icon } from '../ui/Icon';
+import { Split } from '../ui/Split';
 
 const PAYMENT_METHODS = ['Card', 'USSD', 'Bank transfer', 'WhatsApp', 'Email'] as const;
 
 export function ContactPage() {
     return (
         <SiteLayout meta={PAGES.contact}>
-            <section className="bg-mist py-16 lg:py-24">
-                <Container className="grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-                    <div className="max-w-xl">
-                        <h1 className="text-[2.5rem] leading-[1.05] font-semibold sm:text-[3.25rem]">Talk to the Xapely team</h1>
-                        <p className="mt-4 text-lg leading-[1.7]">Questions about Orbit, pricing or working with us? Send us a note and we’ll get back to you.</p>
+            <Split
+                className="lg:!grid-cols-[58fr_42fr]"
+                theirsClassName="overflow-hidden pb-0 lg:pb-0"
+                yours={
+                    <div className="max-w-[40rem]">
+                        <h1 className="text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[0.98] font-semibold">Talk to the Xapely team</h1>
+                        <p className="mt-6 max-w-[34rem] text-lg leading-[1.6]">Questions about Orbit, pricing or working with us? Send us a note and we’ll get back to you.</p>
                         <div className="mt-10">
                             <ContactForm />
                         </div>
                     </div>
-
-                    <div className="relative lg:sticky lg:top-24">
-                        {/* Hatched guide band behind the device, as in a design canvas */}
-                        <div aria-hidden="true" className="absolute -inset-y-12 left-[18%] hidden w-40 border-x border-dashed border-line bg-[repeating-linear-gradient(135deg,transparent_0_10px,color-mix(in_oklab,var(--color-ink)_6%,transparent)_10px_11px)] lg:block" />
-                        <OrbitDashboard className="relative lg:-mr-24" />
-
-                        <div className="relative mt-10">
-                            <a href={`mailto:${CONTACT_EMAIL}`} className="flex flex-col gap-4 rounded-card bg-surface p-5 shadow-inset-line transition-transform hover:bg-brand-ghost focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.99] sm:flex-row sm:items-center sm:justify-between">
-                                <span className="flex items-center gap-3">
-                                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-ghost text-brand"><Icon name="mail" /></span>
-                                    <span>
-                                        <span className="block text-sm text-muted">Email us</span>
-                                        <span className="block font-semibold text-ink underline decoration-line underline-offset-4">{CONTACT_EMAIL}</span>
-                                    </span>
-                                </span>
-                                <span className="text-sm leading-[1.6] text-muted sm:max-w-[15rem] sm:text-right">We work remotely, so email is the quickest way to reach us.</span>
+                }
+                theirs={
+                    <div className="flex h-full flex-col gap-12">
+                        <div>
+                            <h2 className="text-2xl font-semibold">Email us</h2>
+                            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 inline-block rounded-control font-display text-[clamp(1.75rem,2.9vw,2.75rem)] leading-tight font-semibold tracking-[-0.03em] text-ink underline decoration-2 underline-offset-8 hover:decoration-4 active:opacity-80">
+                                {CONTACT_EMAIL}
                             </a>
+                            <p className="mt-6 max-w-[24rem] text-lg leading-[1.6]">We work remotely, so email is the quickest way to reach us.</p>
                         </div>
-
-                        <div className="relative mt-10 border-t border-line pt-6">
-                            <p className="text-sm font-semibold text-ink">Orbit works with</p>
-                            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-display text-xl font-semibold text-ink/45">
-                                {PAYMENT_METHODS.map(method => <li key={method}>{method}</li>)}
+                        <div>
+                            <h2 className="text-2xl font-semibold">Orbit works with</h2>
+                            <ul className="mt-3 border-t border-brand/30">
+                                {PAYMENT_METHODS.map(method => <li key={method} className="border-b border-brand/30 py-3 text-lg">{method}</li>)}
                             </ul>
                         </div>
+                        <div className="mt-auto h-96 overflow-hidden px-1 pt-1"><ChatPhone /></div>
                     </div>
-                </Container>
-            </section>
+                }
+            />
         </SiteLayout>
     );
 }

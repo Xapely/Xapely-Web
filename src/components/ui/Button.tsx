@@ -7,21 +7,20 @@ const buttonStyles = cva(
     [
         'inline-flex items-center justify-center gap-2 rounded-control font-body font-semibold whitespace-nowrap',
         'transition-transform duration-200 ease-spring active:scale-[0.97]',
-        'focus-visible:outline-2 focus-visible:outline-offset-2',
         'disabled:pointer-events-none disabled:opacity-60',
     ],
     {
         variants: {
             intent: {
-                primary: 'bg-brand text-paper shadow-brand hover:bg-brand-press focus-visible:outline-brand',
-                dark: 'bg-ink text-page hover:bg-ink/85 focus-visible:outline-ink',
-                light: 'bg-paper text-ledger hover:bg-paper/90 focus-visible:outline-paper',
-                subtle: 'bg-surface text-ink shadow-inset-line hover:bg-brand-ghost focus-visible:outline-brand',
-                onDark: 'bg-paper/10 text-paper ring-1 ring-paper/20 hover:bg-paper/15 focus-visible:outline-paper',
+                /** The main action. */
+                primary: 'bg-brand-press text-paper hover:bg-brand-deep',
+                /** A second strong action beside or near a primary one. */
+                navy: 'bg-ink text-page hover:bg-ink/85',
+                outline: 'bg-page text-ink ring-1 ring-field-line ring-inset hover:bg-mist',
             },
             size: {
                 sm: 'h-10 px-4 text-sm',
-                md: 'h-12 px-5 text-[0.9375rem]',
+                md: 'h-12 px-5 text-base',
             },
         },
         defaultVariants: { intent: 'primary', size: 'md' },

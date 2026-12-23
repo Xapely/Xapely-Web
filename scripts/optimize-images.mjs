@@ -7,7 +7,6 @@ const dir = 'assets/images';
 
 // width = the largest size we ever render (about 2x the CSS display width)
 const images = [
-    { name: 'mission-hero', width: 1000 },
     { name: 'logo', width: 240 },
 ];
 

@@ -1,77 +1,69 @@
-import { cva } from 'class-variance-authority';
-import { Link } from 'react-router';
+import type { ReactNode } from 'react';
+import { PLANS, type Plan } from '../../../content/orbit';
 import { PAGE_HREF } from '../../layout/navigation';
+import { ClientsPaper } from '../../scenes/Papers';
+import { ChatPhone } from '../../scenes/Phone';
+import { ButtonLink } from '../../ui/Button';
 import { CheckList } from '../../ui/CheckList';
 import { Container } from '../../ui/Container';
-import { Icon } from '../../ui/Icon';
-import { OrbitRings } from '../../ui/OrbitRings';
 
-const INVOICE_CONTENTS = [
-    'Your business name, logo and contact details',
-    'The details your invoice legally needs',
-    'Clear line items, totals and due date',
-    'A payment page for card, USSD or bank transfer',
-] as const;
+function plan(key: Plan['key']): Plan {
+    const found = PLANS.find(p => p.key === key);
+    if (!found) throw new Error(`Unknown plan: ${key}`);
+    return found;
+}
 
-const audienceCard = cva(
-    'group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-card p-8 transition-transform duration-300 ease-spring hover:-translate-y-1 active:translate-y-0',
-    {
-        variants: {
-            tone: {
-                light: 'bg-[linear-gradient(160deg,var(--color-mist),var(--color-brand-ghost))] text-ink ring-1 ring-line',
-                brand: 'bg-[linear-gradient(145deg,var(--color-brand)_0%,var(--color-brand-strong)_100%)] text-paper shadow-brand',
-            },
-        },
-    },
-);
+interface AudienceProps {
+    title: string;
+    body: string;
+    plan: Plan;
+    intent: 'primary' | 'navy';
+    /** Cropped by the bottom edge of the section. */
+    scene: ReactNode;
+}
 
-const AUDIENCES = [
-    {
-        tone: 'light',
-        title: 'Freelancers',
-        body: 'Send polished invoices from your phone between jobs, and know the moment you’re paid.',
-    },
-    {
-        tone: 'brand',
-        title: 'Small businesses',
-        body: 'Keep every invoice compliant and every payment tracked as your client list grows.',
-    },
-] as const;
+/** Who it's for, and what the plan aimed at them includes (from the same data as the pricing page). */
+function Audience({ title, body, plan, intent, scene }: AudienceProps) {
+    return (
+        <div className="flex h-full flex-col items-start">
+            <h3 className="text-[clamp(2rem,3.4vw,3rem)] leading-none font-semibold">{title}</h3>
+            <p className="mt-4 max-w-[28rem] text-lg leading-[1.6]">{body}</p>
+            <CheckList items={plan.highlights} className="mt-8 mb-10" />
+            <ButtonLink to={PAGE_HREF.waitlist} intent={intent} className="mt-auto">Join the waitlist</ButtonLink>
+            <div className="mt-12 flex h-88 items-start w-full overflow-hidden px-1 pt-1 lg:mt-16">{scene}</div>
+        </div>
+    );
+}
 
 export function BuiltFor() {
     return (
-        <section id="built-for" className="bg-page py-24 lg:py-32">
-            <Container>
-                <div className="mx-auto max-w-2xl text-center">
-                    <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.75rem]">Less admin. More time for the work that pays.</h2>
-                    <p className="mt-4 text-lg leading-[1.7]">
-                        We’re building Orbit to save you time, reduce stress and help you get paid faster, so you can focus on growth instead of paperwork.
-                    </p>
-                </div>
-
-                <div className="mx-auto mt-14 max-w-4xl rounded-card bg-mist p-6 ring-1 ring-line sm:p-8">
-                    <h3 className="font-body text-base font-semibold tracking-normal">On every Orbit invoice</h3>
-                    <CheckList items={INVOICE_CONTENTS} className="mt-5 grid gap-4 space-y-0 sm:grid-cols-2" />
-                </div>
-
-                <div className="mx-auto mt-5 grid max-w-4xl gap-5 md:grid-cols-2">
-                    {AUDIENCES.map(audience => (
-                        <Link key={audience.title} to={PAGE_HREF.waitlist} className={audienceCard({ tone: audience.tone })}>
-                            {audience.tone === 'brand' && (
-                                <OrbitRings className="absolute -right-40 -bottom-40 w-104" ringClassName="stroke-paper/25" dotClassName="fill-paper/70" />
-                            )}
-                            <div className="relative">
-                                <h3 className="text-[1.75rem] font-semibold text-current">{audience.title}</h3>
-                                <p className={audience.tone === 'brand' ? 'mt-3 leading-[1.7] text-paper/85' : 'mt-3 leading-[1.7]'}>{audience.body}</p>
-                            </div>
-                            <span className="relative mt-8 flex items-center justify-between font-semibold">
-                                Join the waitlist
-                                <span className="grid size-10 place-items-center rounded-full bg-current/10 transition-transform duration-300 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                                    <Icon name="arrowUpRight" className="size-5" />
-                                </span>
-                            </span>
-                        </Link>
-                    ))}
+        <section id="built-for">
+            <Container className="pt-16 pb-10 lg:pt-28 lg:pb-14">
+                <h2 className="max-w-[18ch] text-[clamp(2.25rem,4.4vw,4rem)] leading-none font-semibold">Less admin. More time for the work that pays.</h2>
+                <p className="mt-6 max-w-[38rem] text-lg leading-[1.6]">
+                    We’re building Orbit to save you time, reduce stress and help you get paid faster, so you can focus on growth instead of paperwork.
+                </p>
+            </Container>
+            <Container className="pb-16 lg:pb-28">
+                <div className="grid gap-6 lg:grid-cols-2">
+                    <div className="overflow-hidden rounded-panel bg-tint px-7 pt-8 sm:px-10 lg:px-12 lg:pt-12">
+                        <Audience
+                        title="Freelancers"
+                        body="Send polished invoices from your phone between jobs, and know the moment you’re paid."
+                        plan={plan('starter')}
+                        intent="primary"
+                        scene={<ChatPhone />}
+                    />
+                    </div>
+                    <div className="overflow-hidden rounded-panel bg-tint px-7 pt-8 sm:px-10 lg:px-12 lg:pt-12">
+                        <Audience
+                        title="Small businesses"
+                        body="Keep every invoice compliant and every payment tracked as your client list grows."
+                        plan={plan('growth')}
+                        intent="navy"
+                        scene={<ClientsPaper />}
+                    />
+                    </div>
                 </div>
             </Container>
         </section>

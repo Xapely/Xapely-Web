@@ -2,14 +2,14 @@
  * Light and dark ("night") themes. The choice lives on <html data-theme>,
  * set before first paint by the inline script in index.html (kept in step
  * with THEME_KEY and the colours below), so the page never flashes the
- * wrong theme. A saved choice wins; otherwise the device setting.
+ * wrong theme. Light unless the visitor has switched it.
  */
 export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'xapely.theme';
 
-/** Browser chrome colour per theme: the header's mist in each. */
-const CHROME: Record<Theme, string> = { light: '#eef3fb', dark: '#121c34' };
+/** Browser chrome colour per theme: the page colour in each. */
+const CHROME: Record<Theme, string> = { light: '#ffffff', dark: '#0a1b3d' };
 
 export function readTheme(): Theme {
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';

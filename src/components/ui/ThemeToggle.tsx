@@ -1,20 +1,9 @@
 import { useState, useSyncExternalStore, type MouseEvent } from 'react';
-import { cva } from 'class-variance-authority';
 import { applyTheme, readTheme, subscribeTheme, type Theme } from '../../lib/theme';
 import { cn } from '../../lib/cn';
 import { OrbitMark } from './OrbitMark';
 
-const toggle = cva(
-    'relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full ring-1 transition-transform duration-200 ease-spring active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2',
-    {
-        variants: {
-            tone: {
-                light: 'text-ink ring-line hover:bg-surface hover:ring-brand/50 focus-visible:outline-brand',
-                dark: 'text-paper ring-ledger-line hover:bg-ledger-raised hover:ring-brand/60 focus-visible:outline-paper',
-            },
-        },
-    },
-);
+const toggle = 'relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-control text-ink transition-transform duration-200 ease-spring hover:bg-mist active:scale-90';
 
 const icon = 'absolute size-5';
 
@@ -26,7 +15,7 @@ type StartViewTransition = (update: () => void) => { finished?: Promise<void> } 
  * a widening circle (styles/app.css). Without the API, or with reduced
  * motion, it switches at once.
  */
-export function ThemeToggle({ tone = 'light', className }: { tone?: 'light' | 'dark'; className?: string }) {
+export function ThemeToggle({ className }: { className?: string }) {
     const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'light');
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     // The icons only turn in answer to a click, never on page load.
@@ -59,7 +48,7 @@ export function ThemeToggle({ tone = 'light', className }: { tone?: 'light' | 'd
     const label = next === 'dark' ? 'Switch to dark mode' : 'Switch to light mode';
 
     return (
-        <button type="button" onClick={onClick} aria-label={label} title={label} className={cn(toggle({ tone }), className)}>
+        <button type="button" onClick={onClick} aria-label={label} title={label} className={cn(toggle, className)}>
             {/* Day: a sun. */}
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
                 className={cn(icon, motion, theme === 'dark' ? 'rotate-90 scale-50 opacity-0' : 'opacity-100')}>

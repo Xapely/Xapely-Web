@@ -1,76 +1,11 @@
-import { useId, useState, type FormEvent, type InputHTMLAttributes } from 'react';
-import { cva } from 'class-variance-authority';
+import { useId, useState, type FormEvent } from 'react';
 import { cn } from '../../lib/cn';
 import { EMAIL_PATTERN } from '../../lib/email';
 import { NAME_MAX_LENGTH, normalizeName, type WaitlistSource } from '../../lib/waitlist-api';
 import { Button } from '../ui/Button';
+import { fieldControl } from '../ui/FormField';
 import { Icon } from '../ui/Icon';
 import { useWaitlist } from './WaitlistProvider';
-
-type Tone = 'light' | 'dark';
-type Shape = 'bar' | 'pill';
-
-const fieldShell = cva('flex flex-col gap-2 sm:flex-row sm:items-center', {
-    variants: {
-        tone: {
-            light: 'bg-surface ring-1 ring-line focus-within:ring-brand',
-            dark: 'bg-ledger-raised ring-1 ring-ledger-line focus-within:ring-brand',
-        },
-        shape: {
-            bar: 'rounded-[1rem] p-1.5 shadow-float',
-            pill: 'rounded-[1.75rem] p-2 shadow-panel sm:rounded-full',
-        },
-        invalid: { true: 'ring-2 ring-brand-strong' },
-    },
-});
-
-const input = cva('h-12 w-full min-w-0 bg-transparent px-4 text-[0.9375rem] outline-none', {
-    variants: {
-        tone: {
-            light: 'text-ink placeholder:text-muted',
-            dark: 'text-paper placeholder:text-on-dark/70',
-        },
-        shape: {
-            bar: 'rounded-control',
-            pill: 'h-14 rounded-full px-5 ring-1 ring-line',
-        },
-    },
-});
-
-const message = cva('mt-3 text-sm leading-[1.6]', {
-    variants: {
-        tone: { light: 'text-body', dark: 'text-on-dark' },
-        error: { true: 'font-medium' },
-    },
-    compoundVariants: [
-        { tone: 'light', error: true, className: 'text-brand-strong' },
-        { tone: 'dark', error: true, className: 'text-paper' },
-    ],
-});
-
-interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
-    label: string;
-    tone: Tone;
-    shape: Shape;
-}
-
-/** Floating label on the pill shape; screen-reader-only on the bar. */
-function Field({ label, tone, shape, ...inputProps }: FieldProps) {
-    const id = useId();
-    return (
-        <div className="relative flex-1">
-            <label
-                htmlFor={id}
-                className={shape === 'pill'
-                    ? 'absolute -top-2 left-5 bg-surface px-1.5 text-xs font-medium text-ink'
-                    : 'sr-only'}
-            >
-                {label}
-            </label>
-            <input id={id} {...inputProps} className={input({ tone, shape })} />
-        </div>
-    );
-}
 
 type FieldName = 'name' | 'email';
 
@@ -88,32 +23,27 @@ function validate(name: string, email: string): ValidationError | null {
 interface WaitlistFormProps {
     /** Recorded with the sign-up so we know which form people used. */
     source: WaitlistSource;
-    tone?: Tone;
-    shape?: Shape;
     note?: string;
 }
 
-export function WaitlistForm({ source, tone = 'light', shape = 'bar', note }: WaitlistFormProps) {
+const label = 'mb-2 block text-sm font-semibold text-ink';
+
+export function WaitlistForm({ source, note }: WaitlistFormProps) {
     const { status, email: joinedEmail, errorMessage, source: activeSource, join } = useWaitlist();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [validationError, setValidationError] = useState<ValidationError | null>(null);
+    const nameId = useId();
+    const emailId = useId();
     const messageId = useId();
 
     if (status === 'joined') {
         return (
-            <div
-                role="status"
-                className={tone === 'light'
-                    ? 'flex items-start gap-3 rounded-[1rem] bg-paid-soft p-4 text-ink'
-                    : 'flex items-start gap-3 rounded-[1rem] bg-paid/15 p-4 text-paper ring-1 ring-paid/40'}
-            >
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paid text-paper">
-                    <Icon name="check" className="size-4" />
-                </span>
-                <p className="text-left text-[0.9375rem] leading-[1.6]">
+            <div role="status" className="flex items-start gap-3 rounded-sheet bg-brand-ghost p-4 text-ink">
+                <Icon name="check" className="mt-0.5 size-6 shrink-0" />
+                <p className="leading-[1.6]">
                     <strong className="font-semibold">You’re on the waitlist.</strong>{' '}
-                    We’ll email <span className="font-semibold">{joinedEmail}</span> as soon as Orbit opens.
+                    We’ll email <span className="font-semibold break-all">{joinedEmail}</span> as soon as Orbit opens.
                 </p>
             </div>
         );
@@ -143,12 +73,11 @@ export function WaitlistForm({ source, tone = 'light', shape = 'bar', note }: Wa
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate>
-            <div className={cn('mb-3', fieldShell({ tone, shape, invalid: isInvalid('name') }))}>
-                <Field
-                    label="Your name"
-                    tone={tone}
-                    shape={shape}
+        <form method="post" onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+            <div>
+                <label htmlFor={nameId} className={label}>Your name</label>
+                <input
+                    id={nameId}
                     type="text"
                     name="name"
                     autoComplete="name"
@@ -161,13 +90,13 @@ export function WaitlistForm({ source, tone = 'light', shape = 'bar', note }: Wa
                     }}
                     aria-invalid={isInvalid('name')}
                     aria-describedby={messageId}
+                    className={fieldControl({ invalid: isInvalid('name') })}
                 />
             </div>
-            <div className={cn(fieldShell({ tone, shape, invalid: isInvalid('email') }))}>
-                <Field
-                    label="Your email"
-                    tone={tone}
-                    shape={shape}
+            <div>
+                <label htmlFor={emailId} className={label}>Your email</label>
+                <input
+                    id={emailId}
                     type="email"
                     name="email"
                     autoComplete="email"
@@ -180,17 +109,14 @@ export function WaitlistForm({ source, tone = 'light', shape = 'bar', note }: Wa
                     }}
                     aria-invalid={isInvalid('email')}
                     aria-describedby={messageId}
+                    className={fieldControl({ invalid: isInvalid('email') })}
                 />
-                <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                <Button
-                    type="submit"
-                    disabled={submitting}
-                    className={cn('w-full sm:w-auto', shape === 'pill' && 'h-14 rounded-full px-7')}
-                >
-                    {submitting ? 'Joining…' : 'Join the waitlist'}
-                </Button>
             </div>
-            <p id={messageId} aria-live="polite" className={message({ tone, error: Boolean(shownError) })}>
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <Button type="submit" disabled={submitting} className="sm:col-span-2">
+                {submitting ? 'Joining…' : 'Join the waitlist'}
+            </Button>
+            <p id={messageId} aria-live="polite" className={cn('text-sm leading-[1.6] sm:col-span-2', shownError ? 'font-medium text-error' : 'text-body')}>
                 {shownError ?? note}
             </p>
         </form>

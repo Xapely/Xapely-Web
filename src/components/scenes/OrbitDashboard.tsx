@@ -20,14 +20,14 @@ const INVOICES = [
 /** Decorative preview of the Orbit app inside a device frame. Sample data only. */
 export function OrbitDashboard({ className }: { className?: string }) {
     return (
-        <div aria-hidden="true" className={cn('rounded-[1.75rem] bg-ledger p-2.5 shadow-panel', className)}>
-            <div className="flex overflow-hidden rounded-[1.25rem] bg-surface">
-                <aside className="hidden w-44 shrink-0 flex-col gap-1 border-r border-line bg-mist/60 p-3 sm:flex">
+        <div aria-hidden="true" className={cn('rounded-[1.25rem] bg-ledger-frame p-2 shadow-sheet ring-1 ring-paper/20', className)}>
+            <div className="flex overflow-hidden rounded-[0.85rem] bg-surface text-body">
+                <aside className="hidden w-44 shrink-0 flex-col gap-1 border-r border-line bg-mist p-3 sm:flex">
                     <p className="mb-3 px-2 font-display text-sm font-semibold text-ink">Orbit</p>
                     {NAV.map((item, index) => (
                         <span
                             key={item.label}
-                            className={cn('flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium', index === 0 ? 'bg-surface text-ink shadow-inset-line' : 'text-body')}
+                            className={cn('flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium', index === 0 ? 'bg-surface text-ink ring-1 ring-line' : 'text-body')}
                         >
                             <Icon name={item.icon} className="size-3.5" />
                             {item.label}
@@ -43,7 +43,7 @@ export function OrbitDashboard({ className }: { className?: string }) {
                     <ul className="divide-y divide-line px-6 py-2 text-xs">
                         {INVOICES.map(invoice => (
                             <li key={invoice.number} className="flex items-center gap-3 py-2.5">
-                                <span className="grid size-7 place-items-center rounded-full bg-brand-ghost font-semibold text-brand">{invoice.client[0]}</span>
+                                <span className="grid size-7 place-items-center rounded-full bg-brand-ghost font-semibold text-brand-strong">{invoice.client[0]}</span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate font-semibold text-ink">{invoice.client}</span>
                                     <span className="block text-muted">{invoice.number}</span>

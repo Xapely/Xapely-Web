@@ -1,65 +1,62 @@
 import { Fragment } from 'react';
 import { FEATURE_GROUPS, PLANS } from '../../../content/orbit';
+import { cn } from '../../../lib/cn';
 import { Container } from '../../ui/Container';
 import { Icon } from '../../ui/Icon';
 
+/** Narrow enough for a 320px phone, so the page scrolls and the plan names can stay in view. */
 export function FeatureComparison() {
     return (
-        <section id="compare" className="pb-24 lg:pb-32">
+        <section id="compare" className="scroll-mt-16 bg-page py-16 lg:py-28">
             <Container>
-                <h2 className="text-center text-[2rem] leading-[1.1] font-semibold text-paper sm:text-[2.5rem]">Compare every feature</h2>
-                <p className="mx-auto mt-4 max-w-xl text-center leading-[1.7] text-on-dark">
+                <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-none font-semibold">Compare every feature</h2>
+                <p className="mt-5 max-w-[34rem] text-lg leading-[1.6]">
                     Everything Orbit does today, grouped by what it helps you with.
                 </p>
 
-                {/* relative: keeps the table's absolutely positioned sr-only labels inside the scroller */}
-                <div className="relative mt-12 overflow-x-auto rounded-card ring-1 ring-ledger-line">
-                    <table className="w-full min-w-136 border-collapse text-left text-[0.9375rem]">
-                        <caption className="sr-only">Orbit features by plan</caption>
-                        <thead className="bg-ledger-raised">
+                <table className="mt-10 w-full table-fixed border-separate border-spacing-0 text-left lg:mt-14">
+                    <caption className="sr-only">Orbit features by plan</caption>
+                    <colgroup>
+                        <col className="w-[40%] sm:w-1/2" />
+                        {PLANS.map(plan => <col key={plan.key} />)}
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col" className="sticky top-16 z-10 border-b-2 border-ink bg-page py-4 font-semibold text-ink">Feature</th>
+                            {PLANS.map(plan => (
+                                <th key={plan.key} scope="col" className={cn('sticky top-16 z-10 border-b-2 border-ink py-4 text-center text-[0.8125rem] font-semibold sm:text-base', plan.featured ? 'rounded-t-control bg-tint text-ink' : 'bg-page text-ink')}>
+                                    {plan.name}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    {FEATURE_GROUPS.map(group => (
+                        <tbody key={group.id}>
                             <tr>
-                                <th scope="col" className="w-1/2 px-5 py-4 font-semibold text-paper">Feature</th>
-                                {PLANS.map(plan => (
-                                    <th key={plan.key} scope="col" className="px-3 py-4 text-center font-semibold text-paper">{plan.name}</th>
-                                ))}
+                                <th scope="rowgroup" colSpan={PLANS.length + 1} className="border-b border-line pt-10 pb-3 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+                                    {group.title}
+                                </th>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {FEATURE_GROUPS.map(group => (
-                                <Fragment key={group.id}>
-                                    <tr className="border-t border-ledger-line bg-ledger-raised/40">
-                                        <th scope="colgroup" colSpan={PLANS.length + 1} className="px-5 py-3 text-left">
-                                            <span className="flex items-center gap-2 font-semibold text-paper">
-                                                <Icon name={group.icon} className="size-4 text-brand" />
-                                                {group.title}
-                                            </span>
-                                        </th>
-                                    </tr>
-                                    {group.features.map(feature => (
-                                        <tr key={feature.name} className="border-t border-ledger-line/60">
-                                            <th scope="row" className="px-5 py-3.5 font-normal text-on-dark">{feature.name}</th>
-                                            {PLANS.map(plan => (
-                                                <td key={plan.key} className="px-3 py-3.5 text-center">
-                                                    {feature.plans.includes(plan.key) ? (
-                                                        <>
-                                                            <Icon name="check" className="mx-auto size-4.5 text-brand" />
-                                                            <span className="sr-only">Included</span>
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <span aria-hidden="true" className="text-ledger-line">—</span>
-                                                            <span className="sr-only">Not included</span>
-                                                        </>
-                                                    )}
-                                                </td>
-                                            ))}
-                                        </tr>
+                            {group.features.map(feature => (
+                                <tr key={feature.name}>
+                                    <th scope="row" className="border-b border-line py-3.5 pr-3 text-[0.9375rem] leading-[1.4] font-normal sm:text-base">{feature.name}</th>
+                                    {PLANS.map(plan => (
+                                        <td key={plan.key} className={cn('border-b border-line py-3.5 text-center', plan.featured && 'bg-tint')}>
+                                            {feature.plans.includes(plan.key) ? (
+                                                <Fragment>
+                                                    <Icon name="check" className="mx-auto size-5 text-brand-strong" />
+                                                    <span className="sr-only">Included</span>
+                                                </Fragment>
+                                            ) : (
+                                                <span className="sr-only">Not included</span>
+                                            )}
+                                        </td>
                                     ))}
-                                </Fragment>
+                                </tr>
                             ))}
                         </tbody>
-                    </table>
-                </div>
+                    ))}
+                </table>
             </Container>
         </section>
     );

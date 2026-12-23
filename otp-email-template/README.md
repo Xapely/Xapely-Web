@@ -17,20 +17,19 @@ Replace the following placeholders in the HTML file with your actual values:
 
 ```html
 <!-- Replace this -->
-<div style="font-size: 42px; ...">{{OTP_CODE}}</div>
+<p style="font-size: 42px; ...">{{OTP_CODE}}</p>
 
 <!-- With this -->
-<div style="font-size: 42px; ...">123456</div>
+<p style="font-size: 42px; ...">123456</p>
 ```
 
 ## Color Palette
 
-- **Primary Blue**: #2A7AF6
-- **Dark Text**: #111827
-- **Secondary Dark**: #374151
-- **Light Gray**: #9CA3AF
-- **White**: #ffffff
-- **Light Background**: #f9fafb
+- **Navy** (panel, headings): #0A1B3D
+- **Link Blue**: #2563D9
+- **Body text**: #3F4D69
+- **Footer text**: #56647F
+- **Background**: #EEF2F9
 
 ## Features
 
@@ -39,7 +38,7 @@ Replace the following placeholders in the HTML file with your actual values:
 ✓ Professional design using Xapely brand colors
 ✓ Security notice included
 ✓ Email client compatible
-✓ Dark/light mode friendly
+✓ Light design with fixed colours
 
 ## How to Send
 
