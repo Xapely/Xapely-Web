@@ -9,7 +9,7 @@ Visitors come to find out what Orbit does and whether it suits them, so the page
 getting paid, a dashboard, and the page a client pays on. Everything around those scenes stays quiet.
 
 A page is white. The hero is a soft pale blue with Orbit's rings behind the invoice. Rounded pale panels hold
-supporting sections. Navy is for one or two moments on a page, such as the dashboard section and the closing card.
+supporting sections. Navy is for one or two moments on a page, such as the dashboard section and the vision panel.
 
 **No large areas of solid Orbit Blue.** We tried it and it hid the product. Blue is for buttons, links, marks and
 small highlights such as one tile or one card.
@@ -65,6 +65,12 @@ Light is the default for everyone, whatever the device setting. The switch in th
 choice is remembered. Dark uses navy surfaces, never black.
 
 ## Words
+
+- **Say each fact once per page.** If a scene already shows it, the text doesn't repeat it.
+- **One waitlist prompt on screen at a time.** The header button is the prompt on every page. On the homepage and the
+  waitlist page the form takes over, so the button is hidden while the homepage form is in view and always on the
+  waitlist page. Don't add waitlist buttons to sections, plans or the footer.
+- Keep detail closed until someone asks for it, like the feature table on the pricing page.
 
 Plain sentences. Name the action on the button. Do not add customer numbers, reviews or claims we cannot prove. Prices
 are marked as draft until they are final.

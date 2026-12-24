@@ -2,8 +2,6 @@ import { WaitlistForm } from '../../waitlist/WaitlistForm';
 import { OrbitRings } from '../../ui/OrbitRings';
 import { LiveInvoice } from './LiveInvoice';
 
-const CHANNELS = ['WhatsApp', 'Email', 'Card', 'USSD', 'Bank transfer'] as const;
-
 /**
  * The offer on the left, one invoice going from draft to paid on the right. On
  * phones the invoice comes straight after the headline, so the animation is on
@@ -25,17 +23,11 @@ export function Hero() {
 
             <div className="px-6 pt-8 pb-14 sm:px-10 lg:col-start-1 lg:row-start-2 lg:pt-7 lg:pb-14 lg:pl-6">
                 <p className="max-w-[34rem] text-lg leading-[1.6]">
-                    Orbit is invoicing from Xapely. Create compliant invoices, send them on WhatsApp or email, and collect payment by card, USSD or bank transfer, all in one place.
+                    Create compliant invoices, send them on WhatsApp or email, and collect payment by card, USSD or bank transfer.
                 </p>
                 <p className="mt-6 font-semibold text-ink">Orbit opens to the public soon</p>
-                <div className="mt-3 max-w-[29rem]">
+                <div id="join" className="mt-3 max-w-[29rem]">
                     <WaitlistForm source="landing_hero" note="We’ll only use your details to tell you when Orbit opens." />
-                </div>
-                <div className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.9375rem]">
-                    <span>Works with</span>
-                    <ul className="flex flex-wrap gap-x-5 gap-y-1 font-semibold text-ink" aria-label="Works with">
-                        {CHANNELS.map(channel => <li key={channel}>{channel}</li>)}
-                    </ul>
                 </div>
             </div>
         </div></section>

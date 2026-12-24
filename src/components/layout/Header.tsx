@@ -6,6 +6,7 @@ import { ButtonLink } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { Icon } from '../ui/Icon';
 import { ThemeToggle } from '../ui/ThemeToggle';
+import { useWaitlist } from '../waitlist/WaitlistProvider';
 import { NAV_ITEMS, PAGE_HREF } from './navigation';
 
 const navLink = 'rounded-control py-1 text-base font-medium text-body hover:text-ink active:text-brand-strong aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-8';
@@ -14,6 +15,23 @@ export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const menuId = useId();
     const onWaitlistPage = useMatch(PAGE_HREF.waitlist) !== null;
+    const onHomePage = useMatch(PAGE_HREF.home) !== null;
+    const { status } = useWaitlist();
+    // One prompt on screen at a time: the homepage has the form itself, so the button shows only while that is out of sight.
+    const [formOffScreen, setFormOffScreen] = useState(false);
+    const showJoin = status !== 'joined' && (onHomePage ? formOffScreen : !onWaitlistPage);
+
+    useEffect(() => {
+        const form = onHomePage ? document.getElementById('join') : null;
+        if (!form) return;
+        const observer = new IntersectionObserver(entries => {
+            const latest = entries[entries.length - 1];
+            if (latest) setFormOffScreen(!latest.isIntersecting);
+        }, { rootMargin: '-64px 0px 0px' });
+        observer.observe(form);
+        return () => observer.disconnect();
+    }, [onHomePage]);
+
     // Links don't reload the page any more, so the mobile menu has to close itself.
     const closeMenu = () => setMenuOpen(false);
 
@@ -46,9 +64,8 @@ export function Header() {
                 </nav>
 
                 <div className="flex items-center gap-2">
-                    {!onWaitlistPage && (
-                        <ButtonLink to={PAGE_HREF.waitlist} size="sm">Join the waitlist</ButtonLink>
-                    )}
+                    {/* Kept in the layout while hidden, so the header doesn't shift when it appears. */}
+                    <ButtonLink to={PAGE_HREF.waitlist} size="sm" className={cn(!showJoin && 'invisible')}>Join the waitlist</ButtonLink>
                     <ThemeToggle className="hidden md:grid" />
                     <button
                         type="button"

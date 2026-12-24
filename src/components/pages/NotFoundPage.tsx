@@ -12,11 +12,10 @@ export function NotFoundPage() {
                 theirs={
                     <>
                         <p className="max-w-[30rem] text-xl leading-[1.55]">
-                            The link may be out of date, or the address may have a typo. Everything about Orbit starts on the homepage.
+                            The link may be out of date, or the address may have a typo.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <ButtonLink to={PAGE_HREF.home} intent="navy">Go to the homepage</ButtonLink>
-                            <ButtonLink to={PAGE_HREF.waitlist} intent="outline">Join the waitlist</ButtonLink>
                         </div>
                     </>
                 }

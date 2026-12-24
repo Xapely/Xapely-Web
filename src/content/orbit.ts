@@ -1,4 +1,3 @@
-import type { IconName } from '../components/ui/Icon';
 import type { PageKey } from '../components/layout/navigation';
 
 /*
@@ -20,8 +19,6 @@ export interface Feature {
 interface FeatureGroup {
     id: string;
     title: string;
-    icon: IconName;
-    summary: string;
     features: readonly Feature[];
 }
 
@@ -29,8 +26,6 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'invoicing',
         title: 'Invoicing',
-        icon: 'invoice',
-        summary: 'Professional, compliant invoices with VAT, ready in seconds.',
         features: [
             { name: 'Create, edit and void invoices', plans: ALL_PLANS },
             { name: 'VAT calculated on every invoice', plans: ALL_PLANS },
@@ -44,8 +39,6 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'sharing',
         title: 'Sharing',
-        icon: 'share',
-        summary: 'Send invoices where your clients already are.',
         features: [
             { name: 'Send invoices by email', plans: ALL_PLANS },
             { name: 'Send invoices on WhatsApp', plans: ALL_PLANS },
@@ -54,8 +47,6 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'payments',
         title: 'Getting paid',
-        icon: 'card',
-        summary: 'A payment page on every invoice, settled to your bank account.',
         features: [
             { name: 'Payment page for every invoice', plans: ALL_PLANS },
             { name: 'Card, USSD and bank transfer', plans: ALL_PLANS },
@@ -68,8 +59,6 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'clients',
         title: 'Clients',
-        icon: 'users',
-        summary: 'Every client, their invoices and what they owe, in one list.',
         features: [
             { name: 'Client directory and search', plans: ALL_PLANS },
             { name: 'Client financial summary', plans: PAID_PLANS },
@@ -80,8 +69,6 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'team',
         title: 'Team and security',
-        icon: 'shield',
-        summary: 'Bring your team in, each with the right level of access.',
         features: [
             { name: 'One-time code verification by email', plans: ALL_PLANS },
             { name: 'Sign in with Google', plans: ALL_PLANS },
@@ -94,17 +81,9 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
     {
         id: 'insights',
         title: 'Insights',
-        icon: 'chart',
-        summary: 'See how your business is doing at a glance.',
         features: [{ name: 'Business dashboard', plans: ALL_PLANS }],
     },
 ];
-
-export function featureGroup(id: FeatureGroup['id']): FeatureGroup {
-    const group = FEATURE_GROUPS.find(g => g.id === id);
-    if (!group) throw new Error(`Unknown feature group: ${id}`);
-    return group;
-}
 
 export interface Plan {
     key: PlanKey;
@@ -113,7 +92,8 @@ export interface Plan {
     /** Naira amounts. `null` means priced per business. */
     price: { monthly: number; annual: number } | null;
     highlights: readonly string[];
-    cta: { label: string; page: PageKey };
+    /** Only where the next step isn't the waitlist, which the header already offers. */
+    cta?: { label: string; page: PageKey };
     featured?: boolean;
 }
 
@@ -128,10 +108,7 @@ export const PLANS: readonly Plan[] = [
             'Send by email and WhatsApp',
             'Card, USSD and bank transfer',
             'Receipts created automatically',
-            'Client directory',
-            'Business dashboard',
         ],
-        cta: { label: 'Join the waitlist', page: 'waitlist' },
     },
     {
         key: 'growth',
@@ -141,12 +118,9 @@ export const PLANS: readonly Plan[] = [
         highlights: [
             'Everything in Starter',
             'Invite your team with roles',
-            'Bulk client import',
             'Client statements and summaries',
-            'Custom invoice numbering and terms',
             'Credit and debit notes',
         ],
-        cta: { label: 'Join the waitlist', page: 'waitlist' },
         featured: true,
     },
     {

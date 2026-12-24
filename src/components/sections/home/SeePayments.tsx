@@ -12,7 +12,7 @@ export function SeePayments() {
                 <div>
                     <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-none font-semibold text-paper">See every payment as it lands</h2>
                     <p className="mt-6 max-w-[26rem] text-lg leading-[1.6]">
-                        Track what’s paid, pending and overdue in real time, without chasing anyone for an update.
+                        Track what’s paid, pending and overdue in real time.
                     </p>
                     <p className="mt-6 text-sm">Screens shown with sample data.</p>
                 </div>

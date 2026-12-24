@@ -17,9 +17,8 @@ export function PricingPage() {
                     <h1 className="text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[0.98] font-semibold">Start free. Pay when your business grows.</h1>
                     <div>
                         <p className="max-w-[32rem] text-lg leading-[1.6]">
-                            Every plan includes invoicing with VAT, sharing on WhatsApp and email, and payment by card, USSD or bank transfer.
+                            Draft pricing, in naira. Final prices are announced at launch.
                         </p>
-                        <p className="mt-4 font-semibold text-ink">Draft pricing. Final prices are announced at launch.</p>
                         <div className="mt-6">
                             <BillingToggle period={period} onChange={setPeriod} />
                         </div>
@@ -34,14 +33,6 @@ export function PricingPage() {
                     </div>
                 </Container>
             </section>
-            <div className="bg-page">
-                <Container>
-                    <p className="py-8 leading-[1.6]">
-                        Prices are in naira and may change before launch. Everyone on the waitlist hears about final pricing first.
-                    </p>
-                </Container>
-            </div>
-
             <FeatureComparison />
         </SiteLayout>
     );

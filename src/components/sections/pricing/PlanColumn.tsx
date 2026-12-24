@@ -1,7 +1,7 @@
+import { Link } from 'react-router';
 import type { Plan } from '../../../content/orbit';
 import { cn } from '../../../lib/cn';
 import { PAGE_HREF } from '../../layout/navigation';
-import { ButtonLink } from '../../ui/Button';
 import { CheckList } from '../../ui/CheckList';
 import type { BillingPeriod } from './BillingToggle';
 
@@ -55,10 +55,12 @@ export function PlanColumn({ plan, period }: { plan: Plan; period: BillingPeriod
             <div className="mt-8">
                 <PriceLine plan={plan} period={period} />
             </div>
-            <ButtonLink to={PAGE_HREF[plan.cta.page]} intent={plan.featured ? 'primary' : 'outline'} className="mt-7 w-full sm:w-auto lg:w-full">
-                {plan.cta.label}
-            </ButtonLink>
-            <CheckList items={plan.highlights} className="mt-9" />
+            <CheckList items={plan.highlights} className="mt-8" />
+            {plan.cta && (
+                <Link to={PAGE_HREF[plan.cta.page]} className="mt-8 rounded-control font-semibold text-brand-strong underline decoration-2 underline-offset-4 hover:decoration-4 active:text-ink">
+                    {plan.cta.label}
+                </Link>
+            )}
         </article>
     );
 }

@@ -16,10 +16,8 @@ const COLUMNS: readonly FooterColumn[] = [
     {
         title: 'Orbit',
         links: [
-            { label: 'Features', to: `${PAGE_HREF.home}#features` },
             { label: 'How it works', to: `${PAGE_HREF.home}#how-it-works` },
             { label: 'Pricing', to: PAGE_HREF.pricing },
-            { label: 'Join the waitlist', to: PAGE_HREF.waitlist },
         ],
     },
     {

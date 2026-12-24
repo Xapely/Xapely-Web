@@ -4,16 +4,9 @@ import { Container } from '../../ui/Container';
 import { Icon, type IconName } from '../../ui/Icon';
 import { Phone } from '../../scenes/Phone';
 
-interface Note {
-    title: string;
-    body: string;
-}
-
 interface Step {
     title: string;
     body: string;
-    /** Set in two columns under the stage. */
-    notes: readonly [Note, Note];
     /** Where the invoice sits: with you, on its way, or with your client. Down the stage on phones, across it on larger screens. */
     position: string;
 }
@@ -22,28 +15,16 @@ const STEPS: readonly Step[] = [
     {
         title: 'Create your invoice',
         body: 'Add your client and what you’re billing for. Orbit builds a branded, compliant invoice in seconds.',
-        notes: [
-            { title: 'Smart invoicing', body: 'Generate a professional invoice with your business details in seconds. Orbit adds the details your invoice legally needs.' },
-            { title: 'Create an invoice in seconds', body: 'Add your items and Orbit adds up the totals on a branded, compliant invoice.' },
-        ],
         position: 'translate-y-[9.5rem] lg:translate-y-52 lg:translate-x-6',
     },
     {
         title: 'Send it on WhatsApp or email',
-        body: 'Deliver it through the channel your client already uses, so your bill gets seen.',
-        notes: [
-            { title: 'Easy sharing', body: 'Send invoices on WhatsApp or email, the channels your clients already use, so your bill gets seen.' },
-            { title: 'Send it where your clients are', body: 'Share each invoice on WhatsApp or by email in a tap, straight from Orbit.' },
-        ],
+        body: 'It goes where your client already is, so your bill gets seen.',
         position: 'translate-y-[15rem] lg:translate-y-52 lg:translate-x-[calc(50cqw-50%-2rem)]',
     },
     {
         title: 'Get paid',
-        body: 'Your client pays by card, USSD or bank transfer, and Orbit records the payment and creates the receipt for you.',
-        notes: [
-            { title: 'No spreadsheets, no reminders written by hand', body: 'Orbit keeps the whole journey in one place.' },
-            { title: 'Secure payments', body: 'Clients pay by card, USSD or bank transfer from the invoice’s payment page, and the money settles to your verified bank account.' },
-        ],
+        body: 'Your client pays from the invoice. Orbit records it and creates the receipt.',
         position: 'translate-y-[29.5rem] lg:translate-y-52 lg:translate-x-[calc(100cqw-100%-5.5rem)]',
     },
 ];
@@ -193,16 +174,10 @@ export function HowItWorks() {
     return (
         <section id="how-it-works">
             <Container className="py-16 lg:py-28">
-                <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
-                    <h2 className="max-w-[16ch] text-[clamp(2.25rem,4.4vw,4rem)] leading-none font-semibold">From invoice to paid in three steps.</h2>
-                    <div>
-                        <h3 className="text-xl leading-[1.2] font-semibold">Built around how you already get paid</h3>
-                        <p className="mt-2 leading-[1.6]">No new habits to learn. Orbit fits the way you talk to clients today, and keeps the record for you.</p>
-                    </div>
-                </div>
+                <h2 className="max-w-[16ch] text-[clamp(2.25rem,4.4vw,4rem)] leading-none font-semibold">From invoice to paid in three steps.</h2>
 
                 <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[17rem_1fr] lg:gap-8 xl:grid-cols-[22rem_1fr] xl:gap-10">
-                    <div role="tablist" aria-label="How Orbit works" aria-orientation="vertical" onKeyDown={onKeyDown} className="grid gap-2 lg:h-[36rem] lg:grid-rows-3">
+                    <div role="tablist" aria-label="How Orbit works" aria-orientation="vertical" onKeyDown={onKeyDown} className="grid content-center gap-2">
                         {STEPS.map((item, index) => {
                             const selected = index === active;
                             return (
@@ -217,7 +192,7 @@ export function HowItWorks() {
                                     tabIndex={selected ? 0 : -1}
                                     onClick={() => setActive(index)}
                                     className={cn(
-                                        'group flex cursor-pointer flex-col rounded-sheet p-5 text-left transition-colors duration-300 active:opacity-80 lg:justify-center xl:p-6',
+                                        'group flex cursor-pointer flex-col rounded-sheet p-5 text-left transition-colors duration-300 active:opacity-80 xl:p-6',
                                         selected ? 'bg-tint' : 'hover:bg-mist',
                                     )}
                                 >
@@ -225,7 +200,7 @@ export function HowItWorks() {
                                         <span className={cn('tabular-nums', selected && 'text-brand-strong')}>{index + 1}</span>
                                         {item.title}
                                     </span>
-                                    <span className={cn('mt-2 pl-6 leading-[1.6] lg:block', selected ? 'block' : 'hidden')}>{item.body}</span>
+                                    <span className={cn('mt-2 pl-6 leading-[1.6]', selected ? 'block' : 'hidden')}>{item.body}</span>
                                 </button>
                             );
                         })}
@@ -238,14 +213,6 @@ export function HowItWorks() {
                             <div data-invoice className={cn('absolute top-0 left-1/2 -ml-32 w-64 transition-transform duration-[850ms] ease-cross lg:left-8 lg:ml-0 lg:w-72', step.position)}>
                                 <InvoiceSheet step={active} />
                             </div>
-                        </div>
-                        <div className="mt-8 grid content-start gap-8 sm:min-h-32 sm:grid-cols-2 sm:gap-10">
-                            {step.notes.map(note => (
-                                <div key={note.title}>
-                                    <h3 className="text-xl leading-[1.2] font-semibold">{note.title}</h3>
-                                    <p className="mt-2 leading-[1.6]">{note.body}</p>
-                                </div>
-                            ))}
                         </div>
                     </div>
                 </div>
